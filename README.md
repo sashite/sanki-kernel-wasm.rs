@@ -119,16 +119,13 @@ with the answers, is *Kernel ABI — Sanki* §The consumer's side.
 
 ## Status
 
-`0.2.0`, unreleased — the module of **`sashite.sanki.kernel/2`**
-(`describe.kernel`), a new rule system: a module's identity is its digest,
-and this one is built on `sashite-sanki-engine` 0.13 and
-`sashite-sanki-session` 0.16. Those two are unreleased too, and the crate
-names them by version **and** by path (`../sashite-sanki-engine.rs`,
-`../sashite-sanki-session.rs`): the tests and the two-runtime conformance run
-build the module from the three working trees. The **pinned build**
-(`build/`) copies this crate alone into its container, so it runs — and
-yields the digest a Rule System event can name — once the two crates are
-released and the paths removed. `0.1.0` is the module of `kernel/1`.
+`0.2.0` — the module of **`sashite.sanki.kernel/2`** (`describe.kernel`), a
+new rule system: a module's identity is its digest, and this one is built on
+`sashite-sanki-engine` 0.13 and `sashite-sanki-session` 0.16. Its digest —
+the one the pinned build (`build/`) gives from this release's commit — is not
+yet named by a Rule System event: its publication (the blob, the signed
+kind-`3417` event) is that of *Rule System — Sanki* §Publication. `0.1.0` is
+the module of `kernel/1`.
 
 ## License
 

@@ -16,8 +16,8 @@ exclude = ["/build", "/harness", "/.github", "/tests/conformance"]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-sashite-sanki-engine = { version = "0.13", path = "../sashite-sanki-engine.rs" }
-sashite-sanki-session = { version = "0.16", path = "../sashite-sanki-session.rs" }
+sashite-sanki-engine = "0.13"
+sashite-sanki-session = "0.16"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

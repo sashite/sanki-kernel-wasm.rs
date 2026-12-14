@@ -9,11 +9,10 @@ its digest, named by a Rule System event; any change to the module's bytes —
 this crate's, the engine's, the session kernel's, a dependency's, the
 toolchain's — is a new module, hence a new rule system, whatever the version.
 
-## [Unreleased]
+## [0.2.0] — 2026-12-14
 
-To be released as **0.2.0**: the module of **`sashite.sanki.kernel/2`** — a
-new rule system, on `sashite-sanki-engine` 0.13.0 and `sashite-sanki-session`
-0.16.0. The shim computes no rule, and none of its thirteen operations
+The module of **`sashite.sanki.kernel/2`** — a new rule system, on
+`sashite-sanki-engine` 0.13.0 and `sashite-sanki-session` 0.16.0. The shim computes no rule, and none of its thirteen operations
 changes shape: what the module answers is what those two crates now answer.
 
 ### Changed
@@ -26,10 +25,16 @@ changes shape: what the module answers is what those two crates now answer.
   `capture.turned` and `capture.returned`, the drops of both players between
   ōgi and xiongqi, the nine initial positions.
 - **Dependencies**: `sashite-sanki-engine` `^0.13` (was `^0.11.1`) and
-  `sashite-sanki-session` `^0.16` (was `^0.15`), each by version and by path
-  while unreleased. The versions are ones the published crates of `kernel/1`
-  do not satisfy; the pinned build (`build/`), which copies this crate alone
-  into its container, runs once they are released and the paths removed.
+  `sashite-sanki-session` `^0.16` (was `^0.15`) — versions the published
+  crates of `kernel/1` do not satisfy.
+- **`Cargo.lock`, the dependency graph of the pinned build**: the two crates
+  come from the registry (0.13.0, 0.16.0); `serde_json` goes from 1.0.151 to
+  1.0.157 and `serde`, `serde_core`, `serde_derive` from 1.0.229 to 1.0.230
+  — `cargo deny check`, which this repository's CI runs, refused the former
+  for three RustSec advisories (RUSTSEC-2026-0649, -0650 and -0659) and
+  reported the latter as yanked. All four are in the module. The test
+  runtime `wasmi` goes from 2.0.0, yanked, to 2.0.6: a dev-dependency, which
+  the module does not contain.
 - **The vendored corpus is that of `kernel/2`**: `legality.json` version 4
   (372 vectors) and `scenarios.json` version 11 (57 vectors), byte-identical
   to *Sanki conformance vectors*; `selection.json`, `time.json` and
@@ -40,8 +45,10 @@ changes shape: what the module answers is what those two crates now answer.
 
 ### Verification
 
-On a module built from the three working trees (not the pinned build: its
-digest is not the one an event would name):
+On the module built from this release's sources and lock file
+(`cargo build --release --target wasm32-unknown-unknown --locked`). The
+digest is not recorded here: it is the one the pinned build (`build/build.sh`)
+prints from this release's commit.
 
 - the corpus through the module under `wasmi` and under V8, byte-identical:
   554 responses (legality 372, scenarios 138 — each scenario self-timed and
