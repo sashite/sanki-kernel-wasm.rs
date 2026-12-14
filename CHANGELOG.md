@@ -9,6 +9,48 @@ its digest, named by a Rule System event; any change to the module's bytes —
 this crate's, the engine's, the session kernel's, a dependency's, the
 toolchain's — is a new module, hence a new rule system, whatever the version.
 
+## [Unreleased]
+
+To be released as **0.2.0**: the module of **`sashite.sanki.kernel/2`** — a
+new rule system, on `sashite-sanki-engine` 0.13.0 and `sashite-sanki-session`
+0.16.0. The shim computes no rule, and none of its thirteen operations
+changes shape: what the module answers is what those two crates now answer.
+
+### Changed
+
+- **`describe.kernel` is `sashite.sanki.kernel/2`** — `KERNEL` is the
+  engine's own statement (`rules::KERNEL_ID`), no longer a literal of this
+  crate. `describe.parameters`, `describe.variants` and `describe.positions`
+  are those of `kernel/2` as the engine reports them: the piece vocabularies
+  (the Prisoner listed, derived, in xiongqi's), `face`, `promotion.kind`,
+  `capture.turned` and `capture.returned`, the drops of both players between
+  ōgi and xiongqi, the nine initial positions.
+- **Dependencies**: `sashite-sanki-engine` `^0.13` (was `^0.11.1`) and
+  `sashite-sanki-session` `^0.16` (was `^0.15`), each by version and by path
+  while unreleased. The versions are ones the published crates of `kernel/1`
+  do not satisfy; the pinned build (`build/`), which copies this crate alone
+  into its container, runs once they are released and the paths removed.
+- **The vendored corpus is that of `kernel/2`**: `legality.json` version 4
+  (372 vectors) and `scenarios.json` version 11 (57 vectors), byte-identical
+  to *Sanki conformance vectors*; `selection.json`, `time.json` and
+  `clock.json` are unchanged. `tests/module.rs` and `harness/node/run.mjs`
+  check the **`irreversible`** member of `apply`'s response against each
+  legality vector's, as the corpus README's §Through the module requires
+  since version 4, and `tests/module.rs` the version of the two files.
+
+### Verification
+
+On a module built from the three working trees (not the pinned build: its
+digest is not the one an event would name):
+
+- the corpus through the module under `wasmi` and under V8, byte-identical:
+  554 responses (legality 372, scenarios 138 — each scenario self-timed and
+  attested —, selection 17, clock 17, time 5, the rule system 4, the extreme
+  session), 0 expectation failures, 0 differing;
+- the random-session differential against the native crates: 27 games,
+  2 153 positions, on the armies of `kernel/2`;
+- the extreme session (attested) answered within the memory.
+
 ## [0.1.0] — 2026-09-05
 
 The first module under `sashite.sanki.kernel-abi/1`

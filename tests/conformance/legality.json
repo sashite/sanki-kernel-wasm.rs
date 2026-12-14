@@ -1,5 +1,5 @@
 {
-	"version": 3,
+	"version": 4,
 	"category": "legality",
 	"vectors": [
 		{
@@ -9,7 +9,8 @@
 			"move": ["a1", "a4", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/R7/8/8/4K^3 / w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
 			"id": "legality.superfluous-actor-rook-a1-a4-is-illegal",
@@ -25,7 +26,8 @@
 			"move": ["a1", "a5", null],
 			"legal": true,
 			"result": "4k^3/8/8/R7/8/8/8/4K^3 r/ w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.back-rank-mate-ra1-a8",
@@ -34,7 +36,8 @@
 			"move": ["a1", "a8", null],
 			"legal": true,
 			"result": "R6-k^/6pp/8/8/8/8/8/4K^3 / w/W",
-			"status": "checkmate"
+			"status": "checkmate",
+			"irreversible": false
 		},
 		{
 			"id": "legality.promotion-pawn-a7-a8-to-queen-gives-check",
@@ -43,7 +46,8 @@
 			"move": ["a7", "a8", "queen"],
 			"legal": true,
 			"result": "Q3-k^3/8/8/8/8/8/8/4K^3 / w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.promotion-pawn-a7-a8-actorless-is-illegal",
@@ -66,7 +70,8 @@
 			"move": ["e1", "g1", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/8/8/5RK^1 / w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
 			"id": "legality.en-passant-executed-the-taken-pawn-leaves-b4",
@@ -75,20 +80,22 @@
 			"move": ["a4", "b3", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/1p6/8/4K^3 /P W/w",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
-			"id": "legality.fu-drop-gi-no-double-step-prefix",
-			"note": "Fu drop (ōgi) — no double-step prefix",
+			"id": "legality.fu-drop-gi-enters-bare",
+			"note": "Fu drop (ōgi) — the piece leaves the hand and stands on the board as held, without marker",
 			"position": "7k^/8/8/8/8/8/8/4K^3 F/ J/j",
 			"move": [null, "e4", "fu"],
 			"legal": true,
 			"result": "7k^/8/8/8/4F3/8/8/4K^3 / j/J",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
 			"id": "legality.fu-drop-with-an-empty-hand-is-illegal",
-			"note": "Fu drop with an empty hand (ōgi) — nothing to drop (IllegalDrop)",
+			"note": "Fu drop with an empty hand (IllegalDrop)",
 			"position": "7k^/8/8/8/8/8/8/4K^3 / J/j",
 			"move": [null, "e4", "fu"],
 			"legal": false
@@ -102,7 +109,7 @@
 		},
 		{
 			"id": "legality.tokin-drop-is-illegal",
-			"note": "Tokin drop (ōgi) — outside the drop vocabulary; a Tokin is never in hand (IllegalDrop)",
+			"note": "Tokin drop (ōgi) — a promoted form names no piece in hand: a piece is always dropped unpromoted (IllegalDrop)",
 			"position": "7k^/8/8/8/8/8/8/4K^3 F/ J/j",
 			"move": [null, "e4", "tokin"],
 			"legal": false
@@ -115,20 +122,634 @@
 			"legal": false
 		},
 		{
-			"id": "legality.automatic-promotion-fu-tokin-gi-gives-check",
-			"note": "automatic promotion Fu->Tokin (ōgi) — gives check",
-			"position": "4k^3/5F2/8/8/8/8/8/4K^3 / J/j",
-			"move": ["f7", "f8", null],
+			"id": "legality.ogi-lance-drop",
+			"note": "Lance drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "lance"],
 			"legal": true,
-			"result": "4-k^T2/8/8/8/8/8/8/4K^3 / j/J",
-			"status": "ongoing"
+			"result": "7k^/8/8/8/8/3L4/8/4K^3 BGNRS/ j/J",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
-			"id": "legality.ogi-promotion-with-actor-is-illegal",
-			"note": "automatic promotion Fu->Tokin (ōgi) — an actor is superfluous (UnexpectedActor)",
+			"id": "legality.ogi-knight-drop",
+			"note": "Knight drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "knight"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/3N4/8/4K^3 BGLRS/ j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-silver-drop",
+			"note": "Silver drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "silver"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/3S4/8/4K^3 BGLNR/ j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-gold-drop",
+			"note": "Gold drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "gold"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/3G4/8/4K^3 BLNRS/ j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-bishop-drop",
+			"note": "Bishop drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "bishop"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/3B4/8/4K^3 GLNRS/ j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-rook-drop",
+			"note": "Rook drop (ōgi) — every piece but the King is dropped, by its base name",
+			"position": "7k^/8/8/8/8/8/8/4K^3 BGLNRS/ J/j",
+			"move": [null, "d3", "rook"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/3R4/8/4K^3 BGLNS/ j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-drop-of-a-piece-not-in-hand-is-illegal",
+			"note": "Rook drop with only a Fu in hand (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/4K^3 F/ J/j",
+			"move": [null, "d4", "rook"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-drop-on-an-occupied-square-is-illegal",
+			"note": "Gold drop onto an occupied square (IllegalDrop)",
+			"position": "7k^/8/8/8/3f4/8/8/4K^3 G/ J/j",
+			"move": [null, "d4", "gold"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-fu-drop-on-the-last-rank-is-illegal",
+			"note": "Fu drop on the last rank (ōgi) — it would have no move (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/4K^3 F/ J/j",
+			"move": [null, "a8", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-lance-drop-on-the-last-rank-is-illegal",
+			"note": "Lance drop on the last rank (ōgi) — it would have no move (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/4K^3 L/ J/j",
+			"move": [null, "a8", "lance"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-lance-drop-on-the-seventh-rank",
+			"note": "Lance drop one rank short of the last: it still has a move",
+			"position": "7k^/8/8/8/8/8/8/4K^3 L/ J/j",
+			"move": [null, "a7", "lance"],
+			"legal": true,
+			"result": "7k^/L7/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-knight-drop-on-the-last-two-ranks-is-illegal",
+			"note": "Knight drop on the second-to-last rank (ōgi) — it would have no move (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/4K^3 N/ J/j",
+			"move": [null, "a7", "knight"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-knight-drop-on-the-sixth-rank",
+			"note": "Knight drop three ranks from the end: it still has a move",
+			"position": "7k^/8/8/8/8/8/8/4K^3 N/ J/j",
+			"move": [null, "a6", "knight"],
+			"legal": true,
+			"result": "7k^/8/N7/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-second-player-fu-drop-on-rank-1-is-illegal",
+			"note": "the last rank is the dropper's own: rank 1 for the second player (IllegalDrop)",
+			"position": "4k^3/8/8/8/8/8/8/7K^ /f j/J",
+			"move": [null, "a1", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-nifu-second-fu-on-a-file-is-illegal",
+			"note": "nifu — a Fu is not dropped on a file where the dropper already has an unpromoted Fu (IllegalDrop)",
+			"position": "7k^/8/8/8/8/4F3/8/4K^3 F/ J/j",
+			"move": [null, "e5", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-nifu-a-tokin-does-not-count",
+			"note": "nifu — a Tokin on the file is no unpromoted Fu: the drop is legal",
+			"position": "7k^/8/8/8/8/4+F3/8/4K^3 F/ J/j",
+			"move": [null, "e5", "fu"],
+			"legal": true,
+			"result": "7k^/8/8/4F3/8/4+F3/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-nifu-an-enemy-fu-does-not-count",
+			"note": "nifu — the opponent's Fu on the file does not count: the drop is legal",
+			"position": "7k^/8/8/3f4/8/8/8/4K^3 F/ J/j",
+			"move": [null, "d3", "fu"],
+			"legal": true,
+			"result": "7k^/8/8/3f4/8/3F4/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-nifu-does-not-apply-to-other-pieces",
+			"note": "nifu is the Fu's: a Lance is dropped on a file that holds one's Fu",
+			"position": "7k^/8/8/8/8/4F3/8/4K^3 L/ J/j",
+			"move": [null, "e5", "lance"],
+			"legal": true,
+			"result": "7k^/8/8/4L3/8/4F3/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.uchifuzume-gi-dropping-a-fu-that-mates-is-illegal",
+			"note": "uchifuzume (ōgi) — dropping a Fu that mates is illegal: the Gold on g6 defends it and covers g7, the Knight covers g8",
+			"position": "7k^/8/5NG1/8/8/8/8/4K^3 F/ J/j",
+			"move": [null, "h7", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.fu-drop-giving-a-plain-check-gi-allowed-game-ongoing",
+			"note": "Fu drop giving a plain check (ōgi) — allowed, game ongoing: the King takes the undefended Fu",
+			"position": "7k^/8/8/8/8/8/8/4K^1R1 F/ J/j",
+			"move": [null, "h7", "fu"],
+			"legal": true,
+			"result": "7-k^/7F/8/8/8/8/8/4K^1R1 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-mating-drop-of-another-piece-is-legal",
+			"note": "uchifuzume is the Fu's alone: in the same box a Gold dropped on h7 mates, and the game ends",
+			"position": "7k^/8/5NG1/8/8/8/8/4K^3 G/ J/j",
+			"move": [null, "h7", "gold"],
+			"legal": true,
+			"result": "7-k^/7G/5NG1/8/8/8/8/4K^3 / j/J",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-fu-advance-that-mates-is-legal",
+			"note": "uchifuzume concerns the drop: a Fu already on the board mates by advancing",
+			"position": "7k^/8/5NGF/8/8/8/8/4K^3 / J/j",
+			"move": ["h6", "h7", null],
+			"legal": true,
+			"result": "7-k^/7F/5NG1/8/8/8/8/4K^3 / j/J",
+			"status": "checkmate",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-drop-interposes-against-a-check",
+			"note": "in check along the rank, a drop between the Rook and the King answers it",
+			"position": "4k^3/8/8/8/8/8/8/r3-K^3 G/ J/j",
+			"move": [null, "c1", "gold"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/r1G1K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-drop-that-leaves-the-king-in-check-is-illegal",
+			"note": "in check, a drop elsewhere leaves the King in check (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/8/8/8/8/r3-K^3 G/ J/j",
+			"move": [null, "c4", "gold"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-promotion-entering-the-zone",
+			"note": "promotion (ōgi) — a move ending in the zone (the three farthest ranks) may promote; the actor names the promoted form",
+			"position": "4k^3/8/8/3S4/8/8/8/4K^3 / J/j",
+			"move": ["d5", "d6", "promotedsilver"],
+			"legal": true,
+			"result": "4k^3/8/3+S4/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-promotion-declined",
+			"note": "promotion (ōgi) — the same move without actor: the piece stays as it is",
+			"position": "4k^3/8/8/3S4/8/8/8/4K^3 / J/j",
+			"move": ["d5", "d6", null],
+			"legal": true,
+			"result": "4k^3/8/3S4/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-promotion-leaving-the-zone",
+			"note": "promotion (ōgi) — a move starting in the zone may promote, wherever it ends",
+			"position": "4k^3/8/3B4/8/8/8/8/4K^3 / J/j",
+			"move": ["d6", "b4", "horse"],
+			"legal": true,
+			"result": "4k^3/8/8/8/1+B6/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-promotion-within-the-zone",
+			"note": "promotion (ōgi) — a move inside the zone may promote",
+			"position": "4k^3/8/R7/8/8/8/8/4K^3 / J/j",
+			"move": ["a6", "a7", "dragon"],
+			"legal": true,
+			"result": "4k^3/+R7/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-gold-promotes-to-free-gold",
+			"note": "promotion (ōgi) — the Gold General promotes to the Free Gold",
+			"position": "4k^3/8/8/G7/8/8/8/4K^3 / J/j",
+			"move": ["a5", "a6", "freegold"],
+			"legal": true,
+			"result": "4k^3/8/+G7/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-second-player-promotes-on-ranks-3-to-1",
+			"note": "the zone is the mover's own: ranks 3, 2 and 1 for the second player",
+			"position": "4k^3/8/8/8/3s4/8/8/7K^ / j/J",
+			"move": ["d4", "d3", "promotedsilver"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/3+s4/8/7K^ / J/j",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-promotion-outside-the-zone-is-illegal",
+			"note": "promotion outside the zone (IllegalPromotion)",
+			"position": "4k^3/8/8/8/3S4/8/8/4K^3 / J/j",
+			"move": ["d4", "d5", "promotedsilver"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-promotion-to-another-form-is-illegal",
+			"note": "a piece promotes to its own promoted form only: a Silver is no Tokin (IllegalPromotion)",
+			"position": "4k^3/8/8/3S4/8/8/8/4K^3 / J/j",
+			"move": ["d5", "d6", "tokin"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-promotion-to-a-base-piece-is-illegal",
+			"note": "a base name is no promoted form: a Fu does not become a Rook (IllegalPromotion)",
 			"position": "4k^3/5F2/8/8/8/8/8/4K^3 / J/j",
 			"move": ["f7", "f8", "rook"],
 			"legal": false
+		},
+		{
+			"id": "legality.ogi-promotion-of-a-promoted-piece-is-illegal",
+			"note": "a promoted piece does not promote again (IllegalPromotion)",
+			"position": "4k^3/8/8/3+S4/8/8/8/4K^3 / J/j",
+			"move": ["d5", "d6", "promotedsilver"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-king-does-not-promote",
+			"note": "the King has no promoted form (IllegalPromotion)",
+			"position": "4k^3/8/8/2K^5/8/8/8/8 / J/j",
+			"move": ["c5", "c6", "freegold"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-fu-promotion-on-the-last-rank-gives-check",
+			"note": "a Fu reaching the last rank promotes — the Tokin gives check",
+			"position": "4k^3/5F2/8/8/8/8/8/4K^3 / J/j",
+			"move": ["f7", "f8", "tokin"],
+			"legal": true,
+			"result": "4-k^+F2/8/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-fu-to-the-last-rank-without-promotion-is-illegal",
+			"note": "a Fu that would have no move must promote: the move without actor is illegal (IllegalPromotion)",
+			"position": "4k^3/5F2/8/8/8/8/8/4K^3 / J/j",
+			"move": ["f7", "f8", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-fu-to-the-seventh-rank-may-stay-a-fu",
+			"note": "one rank short of the last the Fu still has a move: it may decline",
+			"position": "4k^3/8/5F2/8/8/8/8/4K^3 / J/j",
+			"move": ["f6", "f7", null],
+			"legal": true,
+			"result": "4k^3/5F2/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-lance-to-the-last-rank-without-promotion-is-illegal",
+			"note": "a Lance reaching the last rank must promote (IllegalPromotion)",
+			"position": "4k^3/8/8/8/8/8/8/L3K^3 / J/j",
+			"move": ["a1", "a8", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-lance-promotion-on-the-last-rank",
+			"note": "a Lance reaching the last rank promotes",
+			"position": "4k^3/8/8/8/8/8/8/L3K^3 / J/j",
+			"move": ["a1", "a8", "promotedlance"],
+			"legal": true,
+			"result": "+L3k^3/8/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-lance-to-the-seventh-rank-may-stay-a-lance",
+			"note": "one rank short of the last the Lance still has a move: it may decline",
+			"position": "4k^3/8/8/8/8/8/8/L3K^3 / J/j",
+			"move": ["a1", "a7", null],
+			"legal": true,
+			"result": "4k^3/L7/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-knight-to-the-last-two-ranks-without-promotion-is-illegal",
+			"note": "a Knight reaching either of the last two ranks must promote (IllegalPromotion)",
+			"position": "4k^3/8/8/1N6/8/8/8/4K^3 / J/j",
+			"move": ["b5", "a7", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-knight-promotion-on-the-seventh-rank",
+			"note": "a Knight reaching the second-to-last rank promotes",
+			"position": "4k^3/8/8/1N6/8/8/8/4K^3 / J/j",
+			"move": ["b5", "a7", "promotedknight"],
+			"legal": true,
+			"result": "4k^3/+N7/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-knight-to-the-sixth-rank-may-stay-a-knight",
+			"note": "in the zone but with a move left, the Knight may decline",
+			"position": "4k^3/8/8/8/1N6/8/8/4K^3 / J/j",
+			"move": ["b4", "a6", null],
+			"legal": true,
+			"result": "4k^3/8/N7/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-gold-forward-diagonal",
+			"note": "Gold General — one step forward diagonally",
+			"position": "4k^3/8/8/8/3G4/8/8/4K^3 / J/j",
+			"move": ["d4", "c5", null],
+			"legal": true,
+			"result": "4k^3/8/8/2G5/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-gold-has-no-backward-diagonal",
+			"note": "Gold General — no backward diagonal (IllegalDestination)",
+			"position": "4k^3/8/8/8/3G4/8/8/4K^3 / J/j",
+			"move": ["d4", "c3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-silver-backward-diagonal",
+			"note": "Silver General — one step backward diagonally",
+			"position": "4k^3/8/8/8/3S4/8/8/4K^3 / J/j",
+			"move": ["d4", "c3", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/2S5/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-silver-has-no-sideways-step",
+			"note": "Silver General — neither sideways nor straight back (IllegalDestination)",
+			"position": "4k^3/8/8/8/3S4/8/8/4K^3 / J/j",
+			"move": ["d4", "c4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-knight-leaps-over-pieces",
+			"note": "Knight (ōgi) — two forward, one aside, over whatever stands between",
+			"position": "4k^3/8/8/8/8/8/1FFF4/2N1K^3 / J/j",
+			"move": ["c1", "b3", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/1N6/1FFF4/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-knight-has-no-sideways-leap",
+			"note": "Knight (ōgi) — never the chess Knight's other leaps (IllegalDestination)",
+			"position": "4k^3/8/8/8/8/8/1FFF4/2N1K^3 / J/j",
+			"move": ["c1", "a2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-lance-captures-forward",
+			"note": "Lance — slides forward and takes the first enemy piece met",
+			"position": "4k^3/8/8/8/f7/8/8/L3K^3 / J/j",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/L7/8/8/4K^3 F/ j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-lance-cannot-jump",
+			"note": "Lance — never beyond the first piece met (IllegalDestination)",
+			"position": "4k^3/8/8/8/f7/8/8/L3K^3 / J/j",
+			"move": ["a1", "a5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-lance-never-moves-backward",
+			"note": "Lance — forward only (IllegalDestination)",
+			"position": "4k^3/8/8/8/L7/8/8/4K^3 / J/j",
+			"move": ["a4", "a3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-fu-has-no-double-step",
+			"note": "Fu — one square, from its starting rank as from any other (IllegalDestination)",
+			"position": "4k^3/8/8/8/8/3F4/8/4K^3 / J/j",
+			"move": ["d3", "d5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-fu-captures-straight-ahead",
+			"note": "Fu — captures as it moves, straight ahead",
+			"position": "4k^3/8/8/8/3f4/3F4/8/4K^3 / J/j",
+			"move": ["d3", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3F4/8/8/4K^3 F/ j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-fu-does-not-capture-diagonally",
+			"note": "Fu — never diagonally (IllegalDestination)",
+			"position": "4k^3/8/8/8/2f5/3F4/8/4K^3 / J/j",
+			"move": ["d3", "c4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-tokin-moves-as-a-gold",
+			"note": "Tokin — the Gold General's move: here one step straight back",
+			"position": "4k^3/8/8/8/3+F4/8/8/4K^3 / J/j",
+			"move": ["d4", "d3", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/3+F4/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-free-gold-slides-on-a-forward-diagonal",
+			"note": "Free Gold — slides where the Gold General steps",
+			"position": "4k^3/8/8/8/3+G4/8/8/4K^3 / J/j",
+			"move": ["d4", "g7", null],
+			"legal": true,
+			"result": "4k^3/6+G1/8/8/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-free-gold-has-no-backward-diagonal",
+			"note": "Free Gold — no backward diagonal, at any distance (IllegalDestination)",
+			"position": "4k^3/8/8/8/3+G4/8/8/4K^3 / J/j",
+			"move": ["d4", "b2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-dragon-diagonal-step",
+			"note": "Dragon — the Rook's slide, and one step diagonally",
+			"position": "4k^3/8/8/8/3+R4/8/8/4K^3 / J/j",
+			"move": ["d4", "c3", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/2+R5/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-dragon-has-no-diagonal-slide",
+			"note": "Dragon — one diagonal step only (IllegalDestination)",
+			"position": "4k^3/8/8/8/3+R4/8/8/4K^3 / J/j",
+			"move": ["d4", "b2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-horse-orthogonal-step",
+			"note": "Horse — the Bishop's slide, and one step orthogonally",
+			"position": "4k^3/8/8/8/3+B4/8/8/4K^3 / J/j",
+			"move": ["d4", "d5", null],
+			"legal": true,
+			"result": "4k^3/8/8/3+B4/8/8/8/4K^3 / j/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-horse-has-no-orthogonal-slide",
+			"note": "Horse — one orthogonal step only (IllegalDestination)",
+			"position": "4k^3/8/8/8/3+B4/8/8/4K^3 / J/j",
+			"move": ["d4", "d6", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-king-two-squares-toward-a-rook-is-illegal",
+			"note": "ōgi has no castling: two squares toward a Rook is no move of the King (IllegalDestination)",
+			"position": "4k^3/8/8/8/8/8/8/4K^2R / J/j",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-king-two-squares-toward-a-dragon-is-illegal",
+			"note": "`+R` is the Dragon, not a castling right (IllegalDestination)",
+			"position": "4k^3/8/8/8/8/8/8/4K^2+R / J/j",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.insufficiency-ogi-capture-fills-the-hand",
+			"note": "ōgi capture — the piece changes sides and enters the capturer's hand; with a piece in hand the game goes on",
+			"position": "4k^3/8/8/8/8/8/8/3fK^3 / J/j",
+			"move": ["e1", "d1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/3K^4 F/ j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-capture-demotes-the-promoted-piece",
+			"note": "ōgi capture of a promoted piece — a Dragon enters the hand as a Rook",
+			"position": "4k^3/8/8/8/3+r4/8/8/3RK^3 / J/j",
+			"move": ["d1", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3R4/8/8/4K^3 R/ j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-capture-by-promotion",
+			"note": "a capture may promote like any other move: the Rook takes on the last rank and becomes a Dragon",
+			"position": "3lk^3/8/8/8/8/8/8/3RK^3 / J/j",
+			"move": ["d1", "d8", "dragon"],
+			"legal": true,
+			"result": "3+R-k^3/8/8/8/8/8/8/4K^3 L/ j/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-ogi-captures-a-chess-piece-as-a-fu",
+			"note": "ōgi against chess — a captured chess piece, whatever it was, enters the ōgi hand as a Fu",
+			"position": "4k^3/8/8/8/3q4/8/8/3RK^3 / J/w",
+			"move": ["d1", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3R4/8/8/4K^3 F/ w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-chess-captures-a-free-gold",
+			"note": "chess against ōgi — the captured Free Gold is demoted to a Gold General and stays inert, in its own case, in the chess hand",
+			"position": "4k^3/8/8/8/3+g4/8/8/3RK^3 / W/j",
+			"move": ["d1", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3R4/8/8/4K^3 g/ j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-inert-hand-is-not-droppable",
+			"note": "chess against ōgi — the chess player drops nothing (IllegalDrop)",
+			"position": "4k^3/8/8/8/8/8/8/4K^3 g/ W/j",
+			"move": [null, "d4", "gold"],
+			"legal": false
+		},
+		{
+			"id": "legality.deadposition-ogi-lone-kings-live",
+			"note": "ōgi against ōgi has no dead position: two lone Kings play on",
+			"position": "4k^3/8/8/8/8/8/8/4K^3 / J/j",
+			"move": ["e1", "d1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/3K^4 / j/J",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
 			"id": "legality.illegal-move-no-piece-on-a1-position-unchanged",
@@ -138,56 +759,34 @@
 			"legal": false
 		},
 		{
-			"id": "legality.uchifuzume-gi-dropping-a-fu-that-mates-is-illegal",
-			"note": "Uchifuzume (ōgi): dropping a Fu that mates is illegal.",
-			"position": "7k^/8/5N2/8/8/8/8/4K^1R1 F/ J/j",
-			"move": [null, "h7", "fu"],
-			"legal": false
-		},
-		{
-			"id": "legality.fu-drop-giving-a-plain-check-gi-allowed-game-ongoing",
-			"note": "Fu drop giving a plain check (ōgi): allowed, game ongoing.",
-			"position": "7k^/8/8/8/8/8/8/4K^1R1 F/ J/j",
-			"move": [null, "h7", "fu"],
-			"legal": true,
-			"result": "7-k^/7F/8/8/8/8/8/4K^1R1 / j/J",
-			"status": "ongoing"
-		},
-		{
 			"id": "legality.insufficiency-chess-last-capture",
 			"note": "the capture that leaves the two lone Kings draws immediately (insufficient); the captured rook sits inert in the hand",
 			"position": "4k^3/8/8/8/8/8/8/3r-K^3 / W/w",
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/8/8/3K^4 r/ w/W",
-			"status": "insufficient"
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
 			"id": "legality.insufficiency-xiongqi-last-capture",
-			"note": "the General captures like a Chariot; taking the last piece leaves the two lone Generals — insufficient. The black General sits on a8, off the shared file: two Generals facing each other across an open file is an illegal state (the side that just moved would stand in check — the flying-general prohibition, as in xiangqi)",
-			"position": "g^7/8/8/8/8/8/8/3r-G^3 / C/c",
+			"note": "insufficient (xiongqi) — the last capture leaves King against King: a dead position",
+			"position": "k^7/8/8/8/8/8/8/3r-K^3 / C/c",
 			"move": ["e1", "d1", null],
 			"legal": true,
-			"result": "g^7/8/8/8/8/8/8/3G^4 r/ c/C",
-			"status": "insufficient"
+			"result": "k^7/8/8/8/8/8/8/3K^4 r/ c/C",
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
-			"id": "legality.insufficiency-mixed-king-vs-general",
-			"note": "cross-variant: a lone King versus a lone General is declared drawn by insufficient material outright (deciders' ruling, 2026-07-10 — not strictly a dead position, but no side can force a win)",
-			"position": "4g^3/8/8/8/8/8/8/3r-K^3 / W/c",
+			"id": "legality.insufficiency-mixed-king-vs-king",
+			"note": "insufficient (chess against xiongqi) — once only the two Kings remain, the game is drawn",
+			"position": "4+k^3/8/8/8/8/8/8/3r-K^3 / W/c",
 			"move": ["e1", "d1", null],
 			"legal": true,
-			"result": "4g^3/8/8/8/8/8/8/3K^4 r/ c/W",
-			"status": "insufficient"
-		},
-		{
-			"id": "legality.insufficiency-ogi-capture-fills-the-hand",
-			"note": "ōgi: capturing the last piece converts it into the hand — droppable material remains, so lone-Kings-on-the-board is NOT insufficient here",
-			"position": "4k^3/8/8/8/8/8/8/3fK^3 / J/j",
-			"move": ["e1", "d1", null],
-			"legal": true,
-			"result": "4k^3/8/8/8/8/8/8/3K^4 F/ j/J",
-			"status": "ongoing"
+			"result": "4k^3/8/8/8/8/8/8/3K^4 r/ c/W",
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
 			"id": "legality.nomove-jammed-side-without-check",
@@ -196,7 +795,8 @@
 			"move": ["h8", "g8", null],
 			"legal": true,
 			"result": "6K^1/8/8/8/8/8/pp6/k^p6 / w/W",
-			"status": "nomove"
+			"status": "nomove",
+			"irreversible": false
 		},
 		{
 			"id": "legality.nomove-jammed-side-in-check",
@@ -205,7 +805,8 @@
 			"move": ["e1", "c2", null],
 			"legal": true,
 			"result": "7K^/8/8/8/8/8/ppN5/-k^p6 / w/W",
-			"status": "nomove"
+			"status": "nomove",
+			"irreversible": false
 		},
 		{
 			"id": "legality.en-passant-capture-resolves-check",
@@ -214,102 +815,129 @@
 			"move": ["e5", "d6", null],
 			"legal": true,
 			"result": "7k^/8/3P4/8/2K^5/8/8/8 p/ w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.xiongqi-lateral-en-passant-capture",
-			"note": "xiongqi lateral en passant — the marked Soldier-victim behind the skipped square is captured into the tray",
-			"position": "k^7/8/6S1/5-p2/8/8/8/4G^3 / C/w",
+			"note": "the Soldier's sideways step onto the skipped square captures the Pawn that has just double-stepped",
+			"position": "k^7/8/6+S1/5-p2/8/8/8/4K^3 / C/w",
 			"move": ["g6", "f6", null],
 			"legal": true,
-			"result": "k^7/8/5S2/8/8/8/8/4G^3 p/ w/C",
-			"status": "ongoing"
+			"result": "k^7/8/5+S2/8/8/8/8/4K^3 p/ w/C",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.xiongqi-lateral-ep-exposing-own-royal-is-illegal",
-			"note": "xiongqi lateral en passant that would expose the capturer's royal (crafted `-` marker): the capture reading is decisive — illegal (LeavesRoyalInCheck)",
-			"position": "k^1b5/8/6S1/5-p2/8/7G^/8/8 / C/w",
+			"note": "crafted marker: the capture would open the Bishop's diagonal on the Soldier's own King (LeavesRoyalInCheck)",
+			"position": "k^1b5/8/6+S1/5-p2/8/7K^/8/8 / C/w",
 			"move": ["g6", "f6", null],
 			"legal": false
 		},
 		{
 			"id": "legality.xiongqi-lateral-step-beside-an-unmarked-pawn-is-quiet",
-			"note": "xiongqi sideways step beside an UNMARKED double-stepper: a quiet move — the victim stays (deciders' confirmation, 2026-07-19)",
-			"position": "k^1b5/8/6S1/5p2/8/7G^/8/8 / C/w",
+			"note": "without the marker the same step is a quiet move: the Pawn stays, and still closes the diagonal",
+			"position": "k^1b5/8/6+S1/5p2/8/7K^/8/8 / C/w",
 			"move": ["g6", "f6", null],
 			"legal": true,
-			"result": "k^1b5/8/5S2/5p2/8/7G^/8/8 / w/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.ep-canonicality-capturer-vacation-withholds-the-marker",
-			"note": "canonicality — the double step f2-f4 is NOT marked `-P`: capturing en passant would vacate e3 and open the e-file (Q e2 → g^ e8), a self-check for the capturer",
-			"position": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/8/4s3/+P+P+P+PQ+P+P+P/-RNB1K^BN-R /P W/c",
-			"move": ["f2", "f4", null],
-			"legal": true,
-			"result": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5P2/4s3/+P+P+P+PQ1+P+P/-RNB1K^BN-R /P c/W",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.ep-canonicality-pinned-soldier-sideways-step-is-illegal",
-			"note": "the e3 Soldier is functionally pinned by Q e2 against g^ e8: the sideways step opens the e-file (LeavesRoyalInCheck)",
-			"position": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5P2/4s3/+P+P+P+PQ1+P+P/-RNB1K^BN-R /P c/W",
-			"move": ["e3", "f3", null],
-			"legal": false
-		},
-		{
-			"id": "legality.ep-canonicality-pinned-soldier-captures-the-queen",
-			"note": "the pinned Soldier's only move: capturing the pinning Queen forward — the capture checks K^ e1 (Soldier attack + royal confrontation on the opened e-file → `-K^`), Queen inert in hand",
-			"position": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5P2/4s3/+P+P+P+PQ1+P+P/-RNB1K^BN-R /P c/W",
-			"move": ["e3", "e2", null],
-			"legal": true,
-			"result": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5P2/8/+P+P+P+Ps1+P+P/-RNB1-K^BN-R /PQ W/c",
-			"status": "ongoing"
+			"result": "k^1b5/8/5+S2/5p2/8/7K^/8/8 / w/C",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
 			"id": "legality.ep-canonicality-safe-capture-sets-the-marker",
-			"note": "canonicality — the double step f2-f4 IS marked `-P`: the e3 Soldier can capture en passant without exposing its General",
-			"position": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/8/4s3/+P+P+P+P1+P+P+P/-RNBQK^BN-R /P W/c",
-			"move": ["f2", "f4", null],
+			"note": "the double-stepping Pawn is marked when a Soldier beside the skipped square may legally take it",
+			"position": "4k^3/8/8/8/8/3+s4/4+P3/K^7 / W/c",
+			"move": ["e2", "e4", null],
 			"legal": true,
-			"result": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5-P2/4s3/+P+P+P+P2+P+P/-RNBQK^BN-R /P c/W",
-			"status": "ongoing"
+			"result": "4k^3/8/8/8/4-P3/3+s4/8/K^7 / c/W",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.ep-canonicality-marked-sideways-step-is-the-capture",
-			"note": "the sideways step onto the skipped square IS the en-passant capture (mandatory): the marked `-P` leaves f4, and the opened e-file puts K^ in check by g^ (royal confrontation → `-K^`)",
-			"position": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/5-P2/4s3/+P+P+P+P2+P+P/-RNBQK^BN-R /P c/W",
-			"move": ["e3", "f3", null],
+			"note": "the Soldier steps sideways onto the skipped square, and the Pawn one rank beyond leaves the board for the xiongqi hand",
+			"position": "4k^3/8/8/8/4-P3/3+s4/8/K^7 / c/W",
+			"move": ["d3", "e3", null],
 			"legal": true,
-			"result": "-rnbeg^bn-r/+s+s+s+s1+s+s+s/8/8/8/5s2/+P+P+P+P2+P+P/-RNBQ-K^BN-R /2P W/c",
-			"status": "ongoing"
+			"result": "4k^3/8/8/8/8/4+s3/8/K^7 /P W/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ep-canonicality-window-closes-after-one-ply",
+			"note": "the capture is available on the next ply only: any other move clears the marker",
+			"position": "4k^3/8/8/8/4-P3/3+s4/8/K^7 / c/W",
+			"move": ["e8", "f8", null],
+			"legal": true,
+			"result": "5k^2/8/8/8/4P3/3+s4/8/K^7 / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ep-canonicality-no-soldier-on-the-skipped-rank-no-marker",
+			"note": "a Soldier beside the landing square takes the Pawn by an ordinary capture: the double step opens no window",
+			"position": "4k^3/8/8/8/3+s4/8/4+P3/K^7 / W/c",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3+sP3/8/8/K^7 / c/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ep-canonicality-capturer-vacation-withholds-the-marker",
+			"note": "the Soldier is pinned on its file: its capture would be illegal, so the Pawn is not marked",
+			"position": "3k^4/8/8/8/8/3+s4/4+P3/K^2R4 / W/c",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "3k^4/8/8/8/4P3/3+s4/8/K^2R4 / c/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ep-canonicality-pinned-soldier-sideways-step-is-illegal",
+			"note": "the pinned Soldier may not step aside at all (LeavesRoyalInCheck)",
+			"position": "3k^4/8/8/8/4P3/3+s4/8/K^2R4 / c/W",
+			"move": ["d3", "e3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ep-canonicality-pinned-soldier-captures-along-the-pin",
+			"note": "the pinned Soldier still captures straight ahead, along the pin",
+			"position": "3k^4/8/8/8/4P3/3+s4/3Q4/K^7 / c/W",
+			"move": ["d3", "d2", null],
+			"legal": true,
+			"result": "3k^4/8/8/8/4P3/8/3+s4/K^7 /Q W/c",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.ep-canonicality-victim-removal-withholds-the-marker",
-			"note": "canonicality — the double step f2-f4 is NOT marked `-P`: removing the f4 victim would open the c1-Bishop's diagonal to g^ h6, a self-check for the capturer",
-			"position": "rnbe1bnr/+s+s+s+s1+s+s+s/7g^/8/8/3Ps3/+P+P+P2+P+P+P/-RNBQK^BN-R /P W/c",
-			"move": ["f2", "f4", null],
+			"note": "Soldier and Pawn would both leave the Bishop's diagonal: the capture is illegal, so the Pawn is not marked",
+			"position": "8/8/6k^1/8/8/3+s4/4+P3/K^B6 / W/c",
+			"move": ["e2", "e4", null],
 			"legal": true,
-			"result": "rnbe1bnr/+s+s+s+s1+s+s+s/7g^/8/5P2/3Ps3/+P+P+P3+P+P/-RNBQK^BN-R /P c/W",
-			"status": "ongoing"
+			"result": "8/8/6k^1/8/4P3/3+s4/8/K^B6 / c/W",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.ep-canonicality-unmarked-sideways-step-is-quiet",
-			"note": "beside the UNMARKED f4 pawn the sideways step is a quiet move — nothing is removed (the diagonal to g^ h6 stays blocked by f4, so the step itself is safe)",
-			"position": "rnbe1bnr/+s+s+s+s1+s+s+s/7g^/8/5P2/3Ps3/+P+P+P3+P+P/-RNBQK^BN-R /P c/W",
-			"move": ["e3", "f3", null],
+			"note": "the unmarked Pawn stays: the Soldier's step onto the skipped square is quiet, the Pawn still closing the diagonal",
+			"position": "8/8/6k^1/8/4P3/3+s4/8/K^B6 / c/W",
+			"move": ["d3", "e3", null],
 			"legal": true,
-			"result": "rnbe1bnr/+s+s+s+s1+s+s+s/7g^/8/5P2/3P1s2/+P+P+P3+P+P/-RNBQK^BN-R /P W/c",
-			"status": "ongoing"
+			"result": "8/8/6k^1/8/4P3/4+s3/8/K^B6 / W/c",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
-			"id": "legality.deadposition-ogi-lone-kings-live",
-			"note": "pure ōgi performs NO dead-position detection (rules-of-ogi §Dead-Position Detection): even the materially dead lone-Kings-with-empty-hands configuration (unreachable from the standard start) does not end the game",
-			"position": "4k^3/8/8/8/8/8/8/4K^3 / J/j",
-			"move": ["e1", "d1", null],
-			"legal": true,
-			"result": "4k^3/8/8/8/8/8/8/3K^4 / j/J",
-			"status": "ongoing"
+			"id": "legality.chess-pawn-never-takes-a-soldier-en-passant",
+			"note": "the Soldier never double-steps: a Pawn beside one has no en passant capture (IllegalDestination)",
+			"position": "4k^3/8/8/3sP3/8/8/8/K^7 / W/c",
+			"move": ["e5", "d6", null],
+			"legal": false
 		},
 		{
 			"id": "legality.deadposition-chess-kb-vs-k",
@@ -318,7 +946,8 @@
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/8/8/3K^3B r/ w/W",
-			"status": "insufficient"
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
 			"id": "legality.deadposition-chess-kn-vs-k",
@@ -327,7 +956,8 @@
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/8/8/3K^3N r/ w/W",
-			"status": "insufficient"
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
 			"id": "legality.deadposition-chess-same-colour-bishops",
@@ -336,7 +966,8 @@
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "2b1k^3/8/8/8/8/8/8/3K^3B r/ w/W",
-			"status": "insufficient"
+			"status": "insufficient",
+			"irreversible": true
 		},
 		{
 			"id": "legality.deadposition-chess-opposite-bishops-live",
@@ -345,7 +976,8 @@
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "1b2k^3/8/8/8/8/8/8/3K^3B r/ w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.deadposition-chess-two-knights-live",
@@ -354,210 +986,2348 @@
 			"move": ["e1", "d1", null],
 			"legal": true,
 			"result": "4k^3/8/8/8/8/8/8/3K^2NN r/ w/W",
-			"status": "ongoing"
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
-			"id": "legality.ogi-kingside-castling-e1-g1",
-			"note": "ōgi kingside castling — e1-g1, adopted 2026-07-27 (rules-of-ogi §Castling): the Rook relocates to f1 and, having moved, goes plain R",
-			"position": "4k^3/8/8/8/8/8/8/4K^2+R / J/j",
-			"move": ["e1", "g1", null],
+			"id": "legality.xiongqi-king-steps-diagonally",
+			"note": "the xiongqi King steps one square in the eight directions, as the chess King",
+			"position": "k^7/8/8/8/8/7S/8/4K^3 / C/c",
+			"move": ["e1", "d2", null],
 			"legal": true,
-			"result": "4k^3/8/8/8/8/8/8/5RK^1 / j/J",
-			"status": "ongoing"
+			"result": "k^7/8/8/8/8/7S/3K^4/8 / c/C",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
-			"id": "legality.ogi-queenside-castling-e1-c1",
-			"note": "ōgi queenside castling — e1-c1: the Rook relocates to d1",
-			"position": "4k^3/8/8/8/8/8/8/+R3K^3 / J/j",
+			"id": "legality.xiongqi-king-captures-one-step-away",
+			"note": "the King captures on a square it steps to; the piece taken keeps its identity and sits inert in the hand",
+			"position": "k^7/8/8/8/8/8/8/4K^h2 / C/c",
+			"move": ["e1", "f1", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/8/8/5K^2 h/ c/C",
+			"status": "insufficient",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-king-captures-nothing-at-range",
+			"note": "the King has no capture at range: a piece two files away is out of reach (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/8/4K^1h1 / C/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-does-not-castle-kingside",
+			"note": "xiongqi does not castle: the King steps one square at a time, whatever stands in the corner (IllegalDestination)",
+			"position": "1k^6/8/8/8/8/8/8/R3K^2R / C/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-does-not-castle-queenside",
+			"note": "xiongqi does not castle, on either wing (IllegalDestination)",
+			"position": "1k^6/8/8/8/8/8/8/R3K^2R / C/c",
 			"move": ["e1", "c1", null],
-			"legal": true,
-			"result": "4k^3/8/8/8/8/8/8/2K^R4 / j/J",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.ogi-castling-without-rights-is-illegal",
-			"note": "ōgi castling with a rights-less Rook is illegal: the h1 Rook is plain R — it has moved, or was dropped from hand (a drop never confers castling rights; rules-of-ogi §Castling)",
-			"position": "4k^3/8/8/8/8/8/8/4K^2R / J/j",
-			"move": ["e1", "g1", null],
 			"legal": false
 		},
 		{
-			"id": "legality.castling-canonicality-ogi-drop-attacks-the-transit-square",
-			"note": "canonicality — a gote Bishop dropped on g2 attacks f1, the King's transit square: the canonicalizer flips the h1 Rook +R -> -R (right retained, castling temporarily blocked)",
-			"position": "4k^3/8/8/8/8/8/8/4K^2+R /b j/J",
-			"move": [null, "g2", "bishop"],
+			"id": "legality.xiongqi-empress-diagonal-slide",
+			"note": "the Empress slides along the Bishop's diagonals",
+			"position": "k^7/8/8/8/8/8/8/3EK^3 / C/c",
+			"move": ["d1", "h5", null],
 			"legal": true,
-			"result": "4k^3/8/8/8/8/8/6b1/4K^2-R / J/j",
-			"status": "ongoing"
+			"result": "k^7/8/8/7E/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
 		},
 		{
-			"id": "legality.ogi-castling-through-attacked-square-is-illegal",
-			"note": "ōgi castling through the attacked transit square f1 (Bishop g2) is illegal — the -R marker announces exactly this blocked state",
-			"position": "4k^3/8/8/8/8/8/6b1/4K^2-R / J/j",
-			"move": ["e1", "g1", null],
-			"legal": false
-		},
-		{
-			"id": "legality.xiongqi-kingside-castling-e1-g1",
-			"note": "xiongqi kingside castling — e1-g1, adopted 2026-07-27 (rules-of-xiongqi §Castling): the Chariot relocates to f1; the enemy General sits off the e/g-files so no flying-general line interferes",
-			"position": "g^7/8/8/8/8/8/8/4G^2+R / C/c",
-			"move": ["e1", "g1", null],
-			"legal": true,
-			"result": "g^7/8/8/8/8/8/8/5RG^1 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-queenside-castling-e1-c1",
-			"note": "xiongqi queenside castling — e1-c1: the Chariot relocates to d1",
-			"position": "1g^6/8/8/8/8/8/8/+R3G^3 / C/c",
-			"move": ["e1", "c1", null],
-			"legal": true,
-			"result": "1g^6/8/8/8/8/8/8/2G^R4 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-general-two-file-capture-is-not-castling",
-			"note": "a two-file General displacement onto an OCCUPIED square is a Chariot-style capture, not castling: no Chariot relocation, the knight goes inert into the hand, and the General's displacement strips h1 to plain R (rules-of-xiongqi §Castling, disambiguation)",
-			"position": "g^7/8/8/8/8/8/8/4G^1n-R / C/c",
-			"move": ["e1", "g1", null],
-			"legal": true,
-			"result": "g^7/8/8/8/8/8/8/6G^R n/ c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-castling-onto-flying-general-file-is-illegal",
-			"note": "flying general — the landing square g1 lies on the enemy General's open g-file (condition 6): castling is illegal, and the h1 Chariot canonically carries -R",
-			"position": "6g^1/8/8/8/8/8/8/4G^2-R / C/c",
-			"move": ["e1", "g1", null],
-			"legal": false
-		},
-		{
-			"id": "legality.xiongqi-bear-diagonal-slide",
-			"note": "the Bear (熊) slides any number of squares diagonally, exactly as a Western Bishop — here two squares within Red's own half",
-			"position": "g^7/8/8/8/8/8/8/2B1G^3 / C/c",
-			"move": ["c1", "e3", null],
-			"legal": true,
-			"result": "g^7/8/8/8/8/4B3/8/4G^3 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-bear-crosses-the-river",
-			"note": "the river restricts ONLY Soldiers: the Bear slides straight across it, unlike the xiàngqí Elephant it replaces, which may never leave its own half",
-			"position": "g^7/8/8/8/8/8/8/2B1G^3 / C/c",
-			"move": ["c1", "h6", null],
-			"legal": true,
-			"result": "g^7/8/7B/8/8/8/8/4G^3 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-bear-cannot-jump",
-			"note": "the Bear is a slider, not a jumper: an occupied square on the diagonal blocks it",
-			"position": "g^7/8/8/8/8/4s3/8/2B1G^3 / C/c",
-			"move": ["c1", "h6", null],
-			"legal": false
-		},
-		{
-			"id": "legality.xiongqi-bear-has-no-orthogonal-move",
-			"note": "the Bear's domain is the diagonal alone — the orthogonal slide belongs to the Chariot",
-			"position": "g^7/8/8/8/8/8/8/2B1G^3 / C/c",
-			"move": ["c1", "c5", null],
-			"legal": false
-		},
-		{
-			"id": "legality.xiongqi-empress-orthogonal-slide",
-			"note": "the Empress (妃/騛) combines Chariot and Knight; here the Chariot component slides the full file. The lone black Soldier on h4 is deliberate: without a second black piece, an Empress on d7 covers both a7 (rank) and b8 (knight jump) and the bare General is STALEMATED — the vector would then test the terminal classifier rather than the slide",
-			"position": "g^7/8/8/8/7s/8/8/3EG^3 / C/c",
-			"move": ["d1", "d7", null],
-			"legal": true,
-			"result": "g^7/3E4/8/8/7s/8/8/4G^3 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-empress-knight-jump-over-occupied-squares",
-			"note": "the Knight component jumps: the Empress reaches f2 from d1 with BOTH intervening squares occupied (its own General on e1, its own Soldier on e2)",
-			"position": "g^7/8/8/8/8/8/3SS3/3EG^3 / C/c",
-			"move": ["d1", "f2", null],
-			"legal": true,
-			"result": "g^7/8/8/8/8/8/3SSE2/4G^3 / c/C",
-			"status": "ongoing"
-		},
-		{
-			"id": "legality.xiongqi-empress-orthogonal-slide-cannot-jump",
-			"note": "the Chariot component is a slider: a piece on the file blocks it (only the Knight component jumps)",
-			"position": "g^7/8/8/8/3s4/8/8/3EG^3 / C/c",
-			"move": ["d1", "d7", null],
-			"legal": false
-		},
-		{
-			"id": "legality.xiongqi-empress-has-no-diagonal-slide",
-			"note": "the Empress is Chariot+Knight, NOT Chariot+Bear: it has no diagonal slide at all — the single sharpest difference from the Western Queen it replaces",
-			"position": "g^7/8/8/8/8/8/8/3EG^3 / C/c",
+			"id": "legality.xiongqi-empress-diagonal-slide-cannot-jump",
+			"note": "the Empress's slide is blocked like a Bishop's (IllegalDestination)",
+			"position": "k^7/8/8/8/8/5+s2/8/3EK^3 / C/c",
 			"move": ["d1", "g4", null],
 			"legal": false
 		},
 		{
+			"id": "legality.xiongqi-empress-knight-leap-over-occupied-squares",
+			"note": "the Empress leaps as the chess Knight: nothing blocks it, where a Horse would be stopped on its leg",
+			"position": "k^7/8/8/8/8/8/3HH3/3EK^3 / C/c",
+			"move": ["d1", "e3", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/4E3/3HH3/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-empress-has-no-orthogonal-move",
+			"note": "the Empress has no orthogonal move, not even one square (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/8/3EK^3 / C/c",
+			"move": ["d1", "d2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-bear-one-diagonal-step",
+			"note": "the Bear moves one square diagonally",
+			"position": "k^7/8/8/8/8/8/8/2B1K^3 / C/c",
+			"move": ["c1", "d2", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/8/3B4/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-bear-two-squares-over-an-empty-eye",
+			"note": "the Bear moves two squares along a diagonal when the square between — its eye — is empty",
+			"position": "k^7/8/8/8/8/8/8/2B1K^3 / C/c",
+			"move": ["c1", "e3", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/4B3/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-bear-never-a-third-square",
+			"note": "the Bear reaches two squares at most (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/8/2B1K^3 / C/c",
+			"move": ["c1", "f4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-bear-blocked-on-its-eye",
+			"note": "a piece on the eye closes the Bear's far square (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/3h4/2B1K^3 / C/c",
+			"move": ["c1", "e3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-bear-takes-the-piece-on-its-eye",
+			"note": "the piece on the eye is one step away: the Bear takes it",
+			"position": "k^7/8/8/8/8/8/3h4/2B1K^3 / C/c",
+			"move": ["c1", "d2", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/8/3B4/4K^3 h/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-bear-has-no-orthogonal-move",
+			"note": "the Bear never moves orthogonally (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/8/2B1K^3 / C/c",
+			"move": ["c1", "c3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-horse-leap",
+			"note": "the Horse: one square orthogonally, then one diagonally outward",
+			"position": "k^7/8/8/8/8/8/8/1H2K^3 / C/c",
+			"move": ["b1", "c3", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/2H5/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-horse-blocked-on-its-leg",
+			"note": "a piece of either side on the leg blocks the two leaps that pass through it (IllegalDestination)",
+			"position": "k^7/8/8/8/8/8/1b6/1H2K^3 / C/c",
+			"move": ["b1", "c3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-horse-blocked-by-its-own-bear-at-the-start",
+			"note": "at the start the Horse b1 has no move to d2: its own Bear stands on the leg c1 (IllegalDestination)",
+			"position": "rhbek^bhr/1c4c1/s1ssss1s/8/8/S1SSSS1S/1C4C1/RHBEK^BHR / C/c",
+			"move": ["b1", "d2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-horse-is-not-blocked-beside-its-leap",
+			"note": "only the leg counts: a piece on the diagonal square the leap skirts does not block it",
+			"position": "k^7/8/8/8/8/8/2b5/1H2K^3 / C/c",
+			"move": ["b1", "c3", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/2H5/2b5/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-horse-takes-at-the-end-of-its-leap",
+			"note": "the Horse captures where it lands",
+			"position": "k^7/8/8/8/8/2+s5/8/1H2K^3 / C/c",
+			"move": ["b1", "c3", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/2H5/8/4K^3 s/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-chariot-slides",
+			"note": "the Chariot slides any distance along a file or a rank",
+			"position": "7k^/8/8/8/8/8/8/R3K^3 / C/c",
+			"move": ["a1", "a6", null],
+			"legal": true,
+			"result": "7k^/8/R7/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-slides-onto-empty-squares",
+			"note": "the Cannon moves as the Chariot, onto empty squares",
+			"position": "7k^/8/8/8/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b6", null],
+			"legal": true,
+			"result": "7k^/8/1C6/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-captures-over-one-screen",
+			"note": "the Cannon captures the first piece beyond exactly one piece — its screen",
+			"position": "7k^/1h6/8/1s6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b7", null],
+			"legal": true,
+			"result": "7k^/1C6/8/1s6/8/8/8/4K^3 h/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-cannon-screen-may-be-its-own-piece",
+			"note": "the screen is a piece of either side",
+			"position": "7k^/1h6/8/1+S6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b7", null],
+			"legal": true,
+			"result": "7k^/1C6/8/1+S6/8/8/8/4K^3 h/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-cannon-does-not-capture-without-a-screen",
+			"note": "with nothing between, the Cannon does not capture (IllegalDestination)",
+			"position": "7k^/1h6/8/8/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b7", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-does-not-capture-over-two-screens",
+			"note": "two pieces between are one too many (IllegalDestination)",
+			"position": "7k^/1h6/1s6/1+S6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b7", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-takes-the-first-piece-beyond-its-screen",
+			"note": "beyond its screen the Cannon takes the first piece it meets",
+			"position": "7k^/1h6/1s6/1+S6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b6", null],
+			"legal": true,
+			"result": "7k^/1h6/1C6/1+S6/8/8/8/4K^3 s/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-cannon-never-captures-an-adjacent-piece",
+			"note": "the piece next to the Cannon is its screen, never its prey (IllegalDestination)",
+			"position": "7k^/8/8/8/8/1h6/1C6/4K^3 / C/c",
+			"move": ["b2", "b3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-never-leaps-to-move",
+			"note": "the Cannon leaps to capture only: an empty square beyond a piece is out of reach (IllegalDestination)",
+			"position": "7k^/8/8/1s6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b6", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-does-not-take-its-own-piece",
+			"note": "beyond the screen the Cannon takes an opponent's piece only (FriendlyDestination)",
+			"position": "7k^/1H6/8/1s6/8/8/1C6/4K^3 / C/c",
+			"move": ["b2", "b7", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-one-step-forward",
+			"note": "the Soldier moves one square straight forward",
+			"position": "rhbek^bhr/1c4c1/s1ssss1s/8/8/S1SSSS1S/1C4C1/RHBEK^BHR / C/c",
+			"move": ["e3", "e4", null],
+			"legal": true,
+			"result": "rhbek^bhr/1c4c1/s1ssss1s/8/4S3/S1SS1S1S/1C4C1/RHBEK^BHR / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-soldier-has-no-double-step",
+			"note": "the Soldier never moves two squares, not even from its starting rank (IllegalDestination)",
+			"position": "rhbek^bhr/1c4c1/s1ssss1s/8/8/S1SSSS1S/1C4C1/RHBEK^BHR / C/c",
+			"move": ["e3", "e5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-captures-straight-ahead",
+			"note": "the Soldier captures as it moves: straight forward",
+			"position": "7k^/8/8/8/4+s3/4S3/8/4K^3 / C/c",
+			"move": ["e3", "e4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/4S3/8/8/4K^3 s/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
 			"id": "legality.xiongqi-soldier-sideways-before-the-river-is-illegal",
-			"note": "a Red Soldier on rank 3 has not crossed the river (the midline between ranks 4 and 5), so it has no sideways step yet",
-			"position": "g^7/8/8/8/8/3S4/8/4G^3 / C/c",
-			"move": ["d3", "e3", null],
+			"note": "before the river the Soldier does not step sideways (IllegalDestination)",
+			"position": "7k^/8/8/8/3S4/8/8/4K^3 / C/c",
+			"move": ["d4", "c4", null],
 			"legal": false
 		},
 		{
 			"id": "legality.xiongqi-soldier-sideways-after-crossing-is-legal",
-			"note": "past the river (Red on ranks 5-8) the Soldier gains the one-square sideways step onto an empty square — the river's only effect in the whole game",
-			"position": "g^7/8/3S4/8/8/8/8/4G^3 / C/c",
-			"move": ["d6", "e6", null],
+			"note": "across the river — ranks 5 to 8 for the first player — the Soldier also steps one square sideways",
+			"position": "7k^/8/8/3+S4/8/8/8/4K^3 / C/c",
+			"move": ["d5", "c5", null],
 			"legal": true,
-			"result": "g^7/8/4S3/8/8/8/8/4G^3 / c/C",
-			"status": "ongoing"
+			"result": "7k^/8/8/2+S5/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-captures-sideways-after-crossing",
+			"note": "across the river the Soldier captures sideways too",
+			"position": "7k^/8/8/2h+S4/8/8/8/4K^3 / C/c",
+			"move": ["d5", "c5", null],
+			"legal": true,
+			"result": "7k^/8/8/2+S5/8/8/8/4K^3 h/ c/C",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.xiongqi-soldier-never-captures-diagonally",
-			"note": "the Soldier captures straight forward only — never diagonally, at any point of the board, crossed river or not (unlike the chess Pawn)",
-			"position": "g^7/4s3/3S4/8/8/8/8/4G^3 / C/c",
-			"move": ["d6", "e7", null],
+			"note": "the Soldier never moves nor captures diagonally (IllegalDestination)",
+			"position": "7k^/8/4s3/3+S4/8/8/8/4K^3 / C/c",
+			"move": ["d5", "e6", null],
 			"legal": false
 		},
 		{
-			"id": "legality.xiongqi-soldier-double-step",
-			"note": "a Soldier still carrying the `+` prefix may advance two squares straight forward when both squares are empty",
-			"position": "g^7/8/8/8/8/8/3+S4/4G^3 / C/c",
-			"move": ["d2", "d4", null],
+			"id": "legality.xiongqi-soldier-never-moves-backward",
+			"note": "the Soldier never moves backward (IllegalDestination)",
+			"position": "7k^/8/8/3+S4/8/8/8/4K^3 / C/c",
+			"move": ["d5", "d4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-second-player-river-is-ranks-1-to-4",
+			"note": "the second player's Soldier has crossed on ranks 4 to 1",
+			"position": "4k^3/8/8/8/3+s4/8/8/7K^ / c/C",
+			"move": ["d4", "c4", null],
 			"legal": true,
-			"result": "g^7/8/8/8/3S4/8/8/4G^3 / c/C",
-			"status": "ongoing"
+			"result": "4k^3/8/8/8/2+s5/8/8/7K^ / C/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-second-player-soldier-before-its-river",
+			"note": "the second player's Soldier on rank 5 has not crossed (IllegalDestination)",
+			"position": "4k^3/8/8/3s4/8/8/8/7K^ / c/C",
+			"move": ["d5", "c5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotes-to-chariot",
+			"note": "a Soldier move that ends on the last rank may promote — to the Chariot",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "chariot"],
+			"legal": true,
+			"result": "3R4/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotes-to-horse",
+			"note": "a Soldier move that ends on the last rank may promote — to the Horse",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "horse"],
+			"legal": true,
+			"result": "3H4/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotes-to-bear",
+			"note": "a Soldier move that ends on the last rank may promote — to the Bear",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "bear"],
+			"legal": true,
+			"result": "3B4/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
 			"id": "legality.xiongqi-soldier-promotes-to-empress",
-			"note": "promotion is mandatory on the last rank and the target is the player's genuine CHOICE among four pieces; the move record must carry it as the actor",
-			"position": "8/3S4/8/g^7/8/8/8/4G^3 / C/c",
+			"note": "a Soldier move that ends on the last rank may promote — to the Empress",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
 			"move": ["d7", "d8", "empress"],
 			"legal": true,
-			"result": "3E4/8/8/g^7/8/8/8/4G^3 / c/C",
-			"status": "ongoing"
+			"result": "3E4/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
-			"id": "legality.xiongqi-soldier-promotes-to-knight",
-			"note": "the same Soldier on the same square promotes to a Knight instead — proving the choice is real and not a fixed transformation (contrast the ōgi Fu, whose Tokin promotion is forced and actorless)",
-			"position": "8/3S4/8/g^7/8/8/8/4G^3 / C/c",
-			"move": ["d7", "d8", "knight"],
+			"id": "legality.xiongqi-soldier-declines-its-promotion",
+			"note": "the promotion is an option: without an actor the Soldier reaches the last rank and stays a Soldier",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", null],
 			"legal": true,
-			"result": "3N4/8/8/g^7/8/8/8/4G^3 / c/C",
-			"status": "ongoing"
+			"result": "3+S4/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
 		},
 		{
-			"id": "legality.xiongqi-soldier-promotion-to-general-is-illegal",
-			"note": "the four targets are Chariot, Knight, Bear and Empress: a Soldier may never become the royal piece",
-			"position": "8/3S4/8/g^7/8/8/8/4G^3 / C/c",
-			"move": ["d7", "d8", "general"],
+			"id": "legality.xiongqi-soldier-promotion-to-cannon-is-illegal",
+			"note": "no Soldier becomes a Cannon (IllegalPromotion)",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotion-to-king-is-illegal",
+			"note": "no Soldier becomes a King (IllegalPromotion)",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "king"],
 			"legal": false
 		},
 		{
 			"id": "legality.xiongqi-soldier-promotion-to-soldier-is-illegal",
-			"note": "promotion is mandatory: the Soldier may not decline it by naming its own kind",
-			"position": "8/3S4/8/g^7/8/8/8/4G^3 / C/c",
+			"note": "declining is an absent actor, never the Soldier's own name (IllegalPromotion)",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
 			"move": ["d7", "d8", "soldier"],
 			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotion-to-a-chess-piece-is-illegal",
+			"note": "the targets are xiongqi's: the chess Knight's name is none of them (IllegalPromotion)",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "d8", "knight"],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotes-later-along-the-last-rank",
+			"note": "a Soldier that declined promotes by a later move along the last rank",
+			"position": "3+S4/8/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d8", "e8", "empress"],
+			"legal": true,
+			"result": "4E3/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-soldier-declines-again-along-the-last-rank",
+			"note": "each move along the last rank is an option again: the Soldier may decline once more",
+			"position": "3+S4/8/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d8", "c8", null],
+			"legal": true,
+			"result": "2+S5/8/7k^/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-on-the-last-rank-moves-sideways-only",
+			"note": "on the last rank the Soldier has its sideways steps and nothing else (IllegalDestination)",
+			"position": "3+S4/8/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d8", "d7", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-soldier-promotes-on-a-sideways-capture-along-the-last-rank",
+			"note": "a sideways capture along the last rank may promote too",
+			"position": "3+Sh3/8/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d8", "e8", "chariot"],
+			"legal": true,
+			"result": "4R3/8/7k^/8/8/8/8/4K^3 h/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-soldier-names-no-piece-off-the-last-rank",
+			"note": "a move that does not end on the last rank carries no actor (IllegalPromotion)",
+			"position": "8/3+S4/7k^/8/8/8/8/4K^3 / C/c",
+			"move": ["d7", "c7", "empress"],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-only-the-soldier-promotes",
+			"note": "a Chariot reaching the last rank names no piece (IllegalPromotion)",
+			"position": "8/8/7k^/8/8/8/8/R3K^3 / C/c",
+			"move": ["a1", "a8", "empress"],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-second-player-promotes-on-rank-1",
+			"note": "the second player's last rank is rank 1",
+			"position": "4k^3/8/8/8/8/8/3+s4/7K^ / c/C",
+			"move": ["d2", "d1", "horse"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/3h3K^ / C/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.xiongqi-king-may-not-step-onto-the-other-kings-open-file",
+			"note": "the face is mutual: a King that steps onto an open file of the other King would be in check (LeavesRoyalInCheck)",
+			"position": "3k^4/8/8/8/8/8/8/4K^3 / C/c",
+			"move": ["e1", "d1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-king-may-not-step-onto-the-other-kings-open-rank",
+			"note": "the face runs along ranks as along files, at any distance (LeavesRoyalInCheck)",
+			"position": "7k^/K^7/8/8/8/8/8/8 / C/c",
+			"move": ["a7", "a8", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-piece-alone-between-the-kings-is-held",
+			"note": "a piece alone between the two Kings may not leave their line (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/4C3/8/8/8/4K^3 / C/c",
+			"move": ["e5", "a5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-held-piece-moves-along-the-line",
+			"note": "the held piece moves along the line it closes",
+			"position": "4k^3/8/8/4C3/8/8/8/4K^3 / C/c",
+			"move": ["e5", "e6", null],
+			"legal": true,
+			"result": "4k^3/8/4C3/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-held-horse-has-no-move",
+			"note": "a Horse alone between the Kings has no move at all: each of its leaps leaves the line (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/4H3/8/8/8/4K^3 / C/c",
+			"move": ["e5", "c4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-second-players-piece-is-held-alike",
+			"note": "a piece of either side is held: here the second player's, on its own move (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/4c3/8/8/8/4K^3 / c/C",
+			"move": ["e5", "a5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-one-of-two-pieces-between-the-kings-is-free",
+			"note": "with two pieces between the Kings either may leave",
+			"position": "4k^3/8/4s3/8/4H3/8/8/4K^3 / C/c",
+			"move": ["e4", "c5", null],
+			"legal": true,
+			"result": "4k^3/8/4s3/2H5/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-gives-check-over-a-screen",
+			"note": "a Cannon gives check through exactly one piece",
+			"position": "7k^/8/8/8/8/7S/4K^3/C7 / C/c",
+			"move": ["a1", "h1", null],
+			"legal": true,
+			"result": "7-k^/8/8/8/8/7S/4K^3/7C / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-check-parried-by-a-second-piece",
+			"note": "a Cannon's check is parried by adding a second piece to the line",
+			"position": "7-k^/8/8/r7/8/7S/4K^3/7C / c/C",
+			"move": ["a5", "h5", null],
+			"legal": true,
+			"result": "7k^/8/8/7r/8/7S/4K^3/7C / C/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-interposing-before-an-unscreened-cannon-is-self-check",
+			"note": "between an unscreened Cannon and the King, a single piece would be the screen (LeavesRoyalInCheck)",
+			"position": "7k^/8/8/8/r7/8/4K^3/7C / c/C",
+			"move": ["a4", "h4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-cannon-check-parried-by-removing-the-screen",
+			"note": "a Cannon's check is parried by taking the screen off the line",
+			"position": "7-k^/8/8/8/8/7r/4K^3/7C / c/C",
+			"move": ["h3", "a3", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/r7/4K^3/7C / C/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.xiongqi-screen-moving-along-the-line-does-not-parry",
+			"note": "the screen sliding along the line is still the screen (LeavesRoyalInCheck)",
+			"position": "7-k^/8/8/8/8/7r/4K^3/7C / c/C",
+			"move": ["h3", "h5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.xiongqi-checkmate-by-two-chariots",
+			"note": "checkmate: the King on the last rank, the rank before it held by the other Chariot",
+			"position": "7k^/R7/8/8/8/8/8/1R2K^3 / C/c",
+			"move": ["b1", "b8", null],
+			"legal": true,
+			"result": "1R5-k^/R7/8/8/8/8/8/4K^3 / c/C",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.deadposition-xiongqi-one-soldier-lives",
+			"note": "any piece beside the two Kings keeps the game alive",
+			"position": "k^7/8/8/8/8/4S3/8/3r-K^3 / C/c",
+			"move": ["e1", "d1", null],
+			"legal": true,
+			"result": "k^7/8/8/8/8/4S3/8/3K^4 r/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.face-chess-king-may-not-step-onto-the-open-file",
+			"note": "the xiongqi King gives check along every open file between the two royals: the chess King may not step onto one (LeavesRoyalInCheck)",
+			"position": "3k^4/8/8/8/8/8/8/4K^3 / W/c",
+			"move": ["e1", "d1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-xiongqi-king-steps-onto-the-open-file-and-gives-check",
+			"note": "the face is one-sided: the xiongqi King may step onto an open file of the chess King, which is then in check",
+			"position": "3k^4/8/8/8/8/P7/8/4K^3 / c/W",
+			"move": ["d8", "e8", null],
+			"legal": true,
+			"result": "4+k^3/8/8/8/8/P7/8/4-K^3 / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-runs-along-a-rank",
+			"note": "the face runs along ranks too, at any distance",
+			"position": "8/8/k^7/7K^/8/2P5/8/8 / c/W",
+			"move": ["a6", "a5", null],
+			"legal": true,
+			"result": "8/8/8/+k^6-K^/8/2P5/8/8 / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-chess-piece-alone-on-the-line-is-held",
+			"note": "a chess piece alone between the two royals is held on their line (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/4N3/8/8/8/4K^3 / W/c",
+			"move": ["e5", "c4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-held-chess-pawn-advances-along-the-line",
+			"note": "the held piece moves along the line: a Pawn advances on the file it closes",
+			"position": "4k^3/8/8/4P3/8/8/8/4K^3 / W/c",
+			"move": ["e5", "e6", null],
+			"legal": true,
+			"result": "4k^3/8/4P3/8/8/8/8/4K^3 / c/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.face-xiongqi-piece-on-the-line-is-not-held",
+			"note": "the face is one-sided: a xiongqi piece between the royals is free to leave, and the chess King is then in check",
+			"position": "4k^3/8/8/4c3/8/8/8/4K^3 / c/W",
+			"move": ["e5", "a5", null],
+			"legal": true,
+			"result": "4+k^3/8/8/c7/8/8/8/4-K^3 / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-xiongqi-piece-leaving-the-line-gives-check",
+			"note": "a xiongqi piece that leaves the line gives check by discovery",
+			"position": "4k^3/8/8/4h3/8/8/8/4K^3 / c/W",
+			"move": ["e5", "c4", null],
+			"legal": true,
+			"result": "4+k^3/8/8/8/2h5/8/8/4-K^3 / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-parried-by-interposing",
+			"note": "the face is parried by interposing a piece",
+			"position": "4+k^3/8/8/R7/8/8/8/4-K^3 / W/c",
+			"move": ["a5", "e5", null],
+			"legal": true,
+			"result": "4-k^3/8/8/4R3/8/8/8/4K^3 / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-parried-by-stepping-off-the-line",
+			"note": "the face is parried by stepping off the line",
+			"position": "4+k^3/8/8/R7/8/8/8/4-K^3 / W/c",
+			"move": ["e1", "d1", null],
+			"legal": true,
+			"result": "4k^3/8/8/R7/8/8/8/3K^4 / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-stepping-along-the-line-stays-in-check",
+			"note": "a step along the line leaves the King faced (LeavesRoyalInCheck)",
+			"position": "4+k^3/8/8/R7/8/8/8/4-K^3 / W/c",
+			"move": ["e1", "e2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-captures-nothing",
+			"note": "the face is a check and nothing more: the xiongqi King captures nothing along it (IllegalDestination)",
+			"position": "4k^3/8/8/8/4N3/8/8/K^7 / c/W",
+			"move": ["e8", "e4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-checkmate-with-the-face-closing-the-last-square",
+			"note": "checkmate: the Chariot checks down the file, the xiongqi King holds a2 and b2 by its step and b1 by its face",
+			"position": "7r/8/8/8/8/1k^6/8/K^7 / c/W",
+			"move": ["h8", "a8", null],
+			"legal": true,
+			"result": "r7/8/8/8/8/1k^6/8/-K^7 / W/c",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-last-capture-stalemates-the-cornered-king",
+			"note": "the last capture leaves two lone Kings and the cornered chess King no move — a2 and b2 held by the xiongqi King's step, b1 by its face — and no check: stalemate, which takes precedence over the dead position (a draw either way)",
+			"position": "8/8/8/8/2k^5/1N6/8/K^7 / c/W",
+			"move": ["c4", "b3", null],
+			"legal": true,
+			"result": "8/8/8/8/8/1k^6/8/K^7 /N W/c",
+			"status": "stalemate",
+			"irreversible": true
+		},
+		{
+			"id": "legality.face-forbids-castling-out-of-check",
+			"note": "the chess King faced on its own square is in check, and does not castle (IllegalCastling)",
+			"position": "4+k^3/8/8/8/8/8/8/-R3-K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-forbids-castling-through-f1",
+			"note": "the King may not castle through an open file of the xiongqi King: f1, kingside (IllegalCastling)",
+			"position": "5k^2/8/8/8/8/8/8/+R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-on-the-f-file-leaves-queenside-castling",
+			"note": "the face on the f-file forbids nothing on the other wing",
+			"position": "5k^2/8/8/8/8/8/8/+R3K^2-R / W/c",
+			"move": ["e1", "c1", null],
+			"legal": true,
+			"result": "5k^2/8/8/8/8/8/8/2K^R3R / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-forbids-castling-into-g1",
+			"note": "nor into one: g1, kingside (IllegalCastling)",
+			"position": "6k^1/8/8/8/8/8/8/+R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-forbids-castling-through-d1",
+			"note": "the square crossed, queenside: d1 (IllegalCastling)",
+			"position": "3k^4/8/8/8/8/8/8/-R3K^2+R / W/c",
+			"move": ["e1", "c1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-forbids-castling-into-c1",
+			"note": "the square landed on, queenside: c1 (IllegalCastling)",
+			"position": "2k^5/8/8/8/8/8/8/-R3K^2+R / W/c",
+			"move": ["e1", "c1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.face-on-the-b-file-does-not-forbid-queenside-castling",
+			"note": "the b-file is crossed by the Rook, not by the King: the face there forbids nothing",
+			"position": "1k^6/8/8/8/8/8/8/+R3K^2+R / W/c",
+			"move": ["e1", "c1", null],
+			"legal": true,
+			"result": "1k^6/8/8/8/8/8/8/2K^R3R / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.face-closed-by-a-piece-forbids-nothing",
+			"note": "a piece of either side on the file closes the face: the castling is available",
+			"position": "5k^2/8/8/5s2/8/8/8/+R3K^2+R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": true,
+			"result": "5k^2/8/8/5s2/8/8/8/R4RK^1 / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.castling-right-is-blocked-when-the-xiongqi-king-takes-the-file",
+			"note": "the Rook's marker follows the face: the xiongqi King stepping onto the g-file blocks the kingside castling (-R)",
+			"position": "7k^/8/8/8/8/8/7+P/+R3K^2+R / c/W",
+			"move": ["h8", "g8", null],
+			"legal": true,
+			"result": "6k^1/8/8/8/8/8/7+P/+R3K^2-R / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.castling-right-returns-when-the-xiongqi-king-leaves-the-file",
+			"note": "and the castling is available again (+R) when it leaves",
+			"position": "6k^1/8/8/8/8/8/7+P/+R3K^2-R / c/W",
+			"move": ["g8", "h8", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/7+P/+R3K^2+R / W/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.cannon-with-one-screen-forbids-castling",
+			"note": "a Cannon with exactly one screen on the line to f1 forbids the castling (IllegalCastling)",
+			"position": "1k^3c2/8/8/5P2/8/8/8/+R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.cannon-without-a-screen-forbids-nothing",
+			"note": "without a screen the Cannon attacks nothing",
+			"position": "1k^3c2/8/8/8/8/8/8/+R3K^2+R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": true,
+			"result": "1k^3c2/8/8/8/8/8/8/R4RK^1 / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.horse-with-an-empty-leg-forbids-castling",
+			"note": "a Horse with an empty leg attacks g1 (IllegalCastling)",
+			"position": "1k^6/8/8/8/8/7h/8/+R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.horse-with-its-leg-taken-forbids-nothing",
+			"note": "the Pawn on h2 stands on the Horse's leg: g1 is safe",
+			"position": "1k^6/8/8/8/8/7h/7+P/+R3K^2+R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": true,
+			"result": "1k^6/8/8/8/8/7h/7+P/R4RK^1 / c/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.bear-over-an-empty-eye-forbids-castling",
+			"note": "a Bear two squares away over an empty eye attacks f1 (IllegalCastling)",
+			"position": "1k^6/8/8/8/8/7b/8/+R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.empress-leap-forbids-castling",
+			"note": "the Empress a chess Knight's leap away attacks f1 and d1: neither castling is available (IllegalCastling)",
+			"position": "1k^6/8/8/8/8/4e3/8/-R3K^2-R / W/c",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-xiongqi-cannon-takes-the-knight-over-its-pawn-from-the-start",
+			"note": "from the first move a Cannon leaps the Pawn of its file and takes the Knight behind it; the Knight keeps its identity, inert in the xiongqi hand",
+			"position": "-rnbqk^bn-r/+p+p+p+p+p+p+p+p/8/8/8/S1SSSS1S/1C4C1/RHBEK^BHR / C/w",
+			"move": ["b2", "b8", null],
+			"legal": true,
+			"result": "-rCbqk^bn-r/+p+p+p+p+p+p+p+p/8/8/8/S1SSSS1S/6C1/RHBEK^BHR n/ w/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-chess-capture-keeps-the-xiongqi-piece",
+			"note": "a chess capture keeps the xiongqi piece as it is, in its own case: inert",
+			"position": "4k^3/8/8/3c4/8/8/8/K^2Q4 / W/c",
+			"move": ["d1", "d5", null],
+			"legal": true,
+			"result": "4k^3/8/8/3Q4/8/8/8/K^7 c/ c/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-captured-rook-loses-its-castling-marker",
+			"note": "a captured Rook enters the hand without its castling marker",
+			"position": "7k^/8/8/r7/8/8/8/+R3K^3 / c/W",
+			"move": ["a5", "a1", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/8/r3-K^3 /R W/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-nothing-is-dropped-by-xiongqi",
+			"note": "nothing is dropped in this pairing: the xiongqi player's tray is inert (IllegalDrop)",
+			"position": "4k^3/8/8/8/8/8/8/K^7 /P c/W",
+			"move": [null, "d4", "pawn"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-xiongqi-nothing-is-dropped-by-chess",
+			"note": "nor the chess player's (IllegalDrop)",
+			"position": "4k^3/8/8/8/8/8/8/K^7 c/ W/c",
+			"move": [null, "d4", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.river-marker-set-on-the-ply-that-crosses",
+			"note": "the Soldier that crosses the river is written +S from that ply on: the token changes where the gameplay does",
+			"position": "7k^/8/8/8/3S4/8/8/4K^3 / C/c",
+			"move": ["d4", "d5", null],
+			"legal": true,
+			"result": "7k^/8/8/3+S4/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-second-player-crosses-onto-rank-4",
+			"note": "the second player's river is the mirror: its Soldier is written +s from rank 4 down",
+			"position": "4k^3/8/8/3s4/8/8/8/7K^ / c/C",
+			"move": ["d5", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3+s4/8/8/7K^ / C/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-set-against-chess",
+			"note": "the river is the Soldier's, whoever the opponent: against chess too the Soldier that crosses is written +S",
+			"position": "4k^3/8/8/8/3S4/8/8/K^7 / C/w",
+			"move": ["d4", "d5", null],
+			"legal": true,
+			"result": "4k^3/8/8/3+S4/8/8/8/K^7 / w/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-not-set-before-the-river",
+			"note": "a Soldier that steps forward on its own side of the river stays S",
+			"position": "7k^/8/8/8/8/3S4/8/4K^3 / C/c",
+			"move": ["d3", "d4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/3S4/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-kept-on-a-sideways-step",
+			"note": "past the river the marker stays, whichever way the Soldier steps",
+			"position": "7k^/8/3+S4/8/8/8/8/4K^3 / C/c",
+			"move": ["d6", "e6", null],
+			"legal": true,
+			"result": "7k^/8/4+S3/8/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.river-marker-read-before-the-check",
+			"note": "the Soldier that crosses gives check sideways on that very ply: the river marker is recomposed first, and the check is read on +S",
+			"position": "8/8/8/2k^5/3S4/8/8/4K^3 / C/c",
+			"move": ["d4", "d5", null],
+			"legal": true,
+			"result": "8/8/8/2-k^+S4/8/8/8/4K^3 / c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-stripped-in-hand",
+			"note": "a Soldier taken past its river enters the hand bare: the marker said where it stood, and nothing is demoted",
+			"position": "7k^/8/8/8/R2+s4/8/8/4K^3 / C/c",
+			"move": ["a4", "d4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/3R4/8/8/4K^3 s/ c/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.river-marker-stripped-in-a-chess-hand",
+			"note": "against chess too the Soldier's + is stripped at capture: an inert s in the chess player's hand",
+			"position": "4k^3/8/8/8/3+s4/4P3/8/K^7 / W/c",
+			"move": ["e3", "d4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3P4/8/8/K^7 s/ c/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.royal-markers-side-to-move-bears-the-plus",
+			"note": "a position no legal play reaches — the xiongqi King faces the chess King and is itself attacked: one token, one marker, and the side to move decides. To move, the xiongqi King bears +; it steps out of the Rook's check and still gives the face",
+			"position": "4-k^3/8/8/8/8/8/8/r3+K^3 / C/w",
+			"move": ["e1", "e2", null],
+			"legal": true,
+			"result": "4-k^3/8/8/8/8/8/4+K^3/r7 / w/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.royal-markers-side-not-to-move-bears-the-minus",
+			"note": "the same board with the chess player to move: the xiongqi King, in check and facing, bears -; the chess King steps off the line",
+			"position": "4-k^3/8/8/8/8/8/8/r3-K^3 / w/C",
+			"move": ["e8", "d8", null],
+			"legal": true,
+			"result": "3k^4/8/8/8/8/8/8/r3-K^3 / C/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.royal-markers-two-xiongqi-kings-the-side-to-move-bears-the-plus",
+			"note": "two xiongqi Kings on an open file, which no legal play reaches: each is in check and each gives it; the King of the side to move bears +, the other -. The King to move steps off the line",
+			"position": "4-k^3/8/8/8/8/S7/8/4+K^3 / C/c",
+			"move": ["e1", "d1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/S7/8/3K^4 / c/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.royal-markers-a-plus-king-is-in-check-all-the-same",
+			"note": "the marker is written, not read: the King that bears + by the side to move is in check, and a step along the line leaves it there (LeavesRoyalInCheck)",
+			"position": "4-k^3/8/8/8/8/S7/8/4+K^3 / C/c",
+			"move": ["e1", "e2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-captures-a-dragon-demoted-and-inert",
+			"note": "a promoted ōgi piece never survives its capture: the Dragon enters the xiongqi hand a Rook, in the ōgi player's case, inert",
+			"position": "r6k^/8/8/8/+R7/8/8/4K^3 F'/c c/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 F'/cR J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-captures-a-free-gold-as-a-gold-general",
+			"note": "the Free Gold (+G) is demoted to the Gold General it promotes from, inert in the xiongqi hand",
+			"position": "r6k^/8/8/8/+G7/8/8/4K^3 F'/c c/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 F'/cG J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-captures-a-fu-kept-as-it-is",
+			"note": "an unpromoted ōgi piece keeps its letter and its ōgi case in the xiongqi hand, inert",
+			"position": "r6k^/8/8/8/F7/8/8/4K^3 F'/c c/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 F'/cF J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-takes-back-a-prisoner-its-cannon-again",
+			"note": "a Prisoner taken on the board is returned: a Cannon of the xiongqi player's again, in its own case, droppable",
+			"position": "r6k^/8/8/8/F'7/8/8/4K^3 /c c/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 /2c J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-ogi-captures-a-soldier-across-its-river-as-a-fu",
+			"note": "a Soldier taken across its river loses its + in the same stroke: a Fu in the ōgi hand",
+			"position": "7k^/8/8/8/+s7/8/8/R3K^3 F'/c J/c",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 FF'/c c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-ogi-captures-a-chariot-as-a-fu",
+			"note": "every xiongqi piece but the Cannon is reduced to a Soldier and becomes a Fu",
+			"position": "7k^/8/8/8/r7/8/8/R3K^3 F'/c J/c",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 FF'/c c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-ogi-captures-an-empress-as-a-fu",
+			"note": "the Empress too: a Fu, in the ōgi player's case, droppable",
+			"position": "7k^/8/8/8/e7/8/8/R3K^3 F'/c J/c",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 FF'/c c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-ogi-captures-a-cannon-as-a-prisoner",
+			"note": "the Cannon is turned: it changes camp and keeps its style — a Prisoner, written F', in the ōgi hand",
+			"position": "7k^/8/8/8/c7/8/8/R3K^3 F'/ J/c",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 2F'/ c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-ogi-captures-a-cannon-as-a-lowercase-prisoner",
+			"note": "ōgi second: the Prisoner is written f'",
+			"position": "r3k^3/8/8/8/C7/8/8/7K^ /f' j/C",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/r7/8/8/7K^ /2f' C/j",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-xiongqi-takes-back-a-prisoner",
+			"note": "xiongqi first: the Prisoner f' comes back an uppercase Cannon",
+			"position": "4k^3/8/8/8/f'7/8/8/R6K^ C/ C/j",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/R7/8/8/7K^ 2C/ j/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-the-king-takes-a-prisoner",
+			"note": "the xiongqi King in check by a Prisoner takes it: a Cannon in the xiongqi hand",
+			"position": "4-k^3/4F'3/8/8/8/3S4/8/K^7 F'/ c/J",
+			"move": ["e8", "e7", null],
+			"legal": true,
+			"result": "8/4k^3/8/8/8/3S4/8/K^7 F'/c J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-a-cannon-takes-a-prisoner-over-a-screen",
+			"note": "a Prisoner is a piece like another on a Cannon's line: taken over one screen, it is a Cannon in the xiongqi hand, beside the one that took it",
+			"position": "c6k^/8/s7/8/F'7/8/8/4K^3 / c/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/s7/8/c7/8/8/4K^3 /c J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-a-dropped-cannon-is-taken-a-prisoner-again",
+			"note": "the cycle is not limited: the Cannon come back and dropped is, captured, a Prisoner again",
+			"position": "8/4k^3/8/8/3c4/3S4/K^7/8 F'/ J/c",
+			"move": ["d3", "d4", null],
+			"legal": true,
+			"result": "8/4k^3/8/8/3S4/8/K^7/8 2F'/ c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-steps-straight-forward",
+			"note": "the Prisoner steps as a Silver General: one square straight forward",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "d5", null],
+			"legal": true,
+			"result": "7k^/8/8/3F'4/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-steps-diagonally-forward",
+			"note": "… or one square along a forward diagonal",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "c5", null],
+			"legal": true,
+			"result": "7k^/8/8/2F'5/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-steps-diagonally-backward",
+			"note": "… or along a backward diagonal",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "e3", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/4F'3/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-never-steps-sideways",
+			"note": "never sideways (IllegalDestination)",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "e4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-never-steps-straight-back",
+			"note": "never straight back (IllegalDestination)",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "d3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-steps-one-square-only",
+			"note": "one square only (IllegalDestination)",
+			"position": "7k^/8/8/8/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "d6", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-prisoner-forward-is-the-ogi-players",
+			"note": "forward is the ōgi player's: toward rank 1 when ōgi is the second player",
+			"position": "K^7/8/8/8/3f'4/8/8/7k^ /f' j/C",
+			"move": ["d4", "d3", null],
+			"legal": true,
+			"result": "K^7/8/8/8/8/3f'4/8/7k^ /f' C/j",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-prisoner-never-steps-toward-rank-8",
+			"note": "straight back for the second seat is toward rank 8 (IllegalDestination)",
+			"position": "K^7/8/8/8/3f'4/8/8/7k^ /f' j/C",
+			"move": ["d4", "d5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-captures-as-it-steps",
+			"note": "the Prisoner captures on the squares it steps to; what it takes is a Fu in the ōgi hand",
+			"position": "7k^/8/8/4h3/3F'4/8/8/K^7 F'/ J/c",
+			"move": ["d4", "e5", null],
+			"legal": true,
+			"result": "7k^/8/8/4F'3/8/8/8/K^7 FF'/ c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-enters-the-zone-unpromoted",
+			"note": "a move into the ōgi promotion zone offers the Prisoner nothing: it stays F'",
+			"position": "7k^/8/8/3F'4/8/8/8/K^7 F'/ J/c",
+			"move": ["d5", "d6", null],
+			"legal": true,
+			"result": "7k^/8/3F'4/8/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-promotion-refused-in-the-zone",
+			"note": "the Prisoner is no ōgi piece and never promotes: the Tokin's name is refused (IllegalPromotion)",
+			"position": "7k^/8/8/3F'4/8/8/8/K^7 F'/ J/c",
+			"move": ["d5", "d6", "tokin"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-reaches-its-last-rank-unpromoted",
+			"note": "on the last rank, where a Fu must promote, the Prisoner stands as it is",
+			"position": "7k^/3F'4/8/8/8/8/8/K^7 F'/ J/c",
+			"move": ["d7", "d8", null],
+			"legal": true,
+			"result": "3F'3k^/8/8/8/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-promotion-refused-on-the-last-rank",
+			"note": "though it steps as a Silver General, it does not promote as one (IllegalPromotion)",
+			"position": "7k^/3F'4/8/8/8/8/8/K^7 F'/ J/c",
+			"move": ["d7", "d8", "promotedsilver"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-steps-back-from-its-last-rank",
+			"note": "from its last rank the Prisoner has its two diagonal steps back",
+			"position": "3F'3k^/8/8/8/8/8/8/K^7 F'/ J/c",
+			"move": ["d8", "c7", null],
+			"legal": true,
+			"result": "7k^/2F'5/8/8/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-gives-check",
+			"note": "the Prisoner gives check on the squares it captures on: the xiongqi King bears -",
+			"position": "4k^3/8/4F'3/8/8/8/8/K^7 F'/ J/c",
+			"move": ["e6", "e7", null],
+			"legal": true,
+			"result": "4-k^3/4F'3/8/8/8/8/8/K^7 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-alone-between-the-royals-is-held-on-their-line",
+			"note": "an ōgi piece standing alone between the two royals may not leave their line: the face of the xiongqi King (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/8/4F'3/8/8/4K^3 F'/ J/c",
+			"move": ["e4", "d5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-between-the-royals-steps-along-their-line",
+			"note": "it may step along the line, which stays closed",
+			"position": "4k^3/8/8/8/4F'3/8/8/4K^3 F'/ J/c",
+			"move": ["e4", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/8/4F'3/8/8/8/4K^3 F'/ c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-an-empty-square",
+			"note": "the ōgi player drops a Prisoner it holds, named prisoner: the token F' is placed as held",
+			"position": "7k^/8/8/8/8/8/8/K^7 FF'/c J/c",
+			"move": [null, "d4", "prisoner"],
+			"legal": true,
+			"result": "7k^/8/8/8/3F'4/8/8/K^7 F/c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-its-last-rank",
+			"note": "the Prisoner may be dropped on any empty square, the last rank included: it has a move from there",
+			"position": "7k^/8/8/8/8/8/8/K^7 FF'/c J/c",
+			"move": [null, "d8", "prisoner"],
+			"legal": true,
+			"result": "3F'3k^/8/8/8/8/8/8/K^7 F/c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-not-dropped-on-the-last-rank",
+			"note": "the Fu beside it in the hand may not (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 FF'/c J/c",
+			"move": [null, "d8", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-not-dropped-on-an-occupied-square",
+			"note": "a drop never captures (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 FF'/c J/c",
+			"move": [null, "h8", "prisoner"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-not-dropped-by-the-ogi-player",
+			"note": "the Cannon in the xiongqi hand is not the ōgi player's to drop, and an ōgi player never holds one (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 FF'/c J/c",
+			"move": [null, "d4", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-a-file-with-a-fu",
+			"note": "nifu does not concern the Prisoner as the piece dropped",
+			"position": "7k^/8/8/8/8/3F4/8/K^7 FF'/c J/c",
+			"move": [null, "d5", "prisoner"],
+			"legal": true,
+			"result": "7k^/8/8/3F'4/8/3F4/8/K^7 F/c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-not-dropped-on-a-file-with-a-fu",
+			"note": "… and concerns the Fu as ever (IllegalDrop)",
+			"position": "7k^/8/8/8/8/3F4/8/K^7 FF'/c J/c",
+			"move": [null, "d5", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-dropped-on-a-file-with-a-prisoner",
+			"note": "nifu does not count a Prisoner already on the file: it is no Fu",
+			"position": "7k^/8/8/8/8/3F'4/8/K^7 F/c J/c",
+			"move": [null, "d5", "fu"],
+			"legal": true,
+			"result": "7k^/8/8/3F4/8/3F'4/8/K^7 /c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-a-file-with-a-prisoner",
+			"note": "two Prisoners may stand on one file",
+			"position": "7k^/8/8/8/8/3F'4/8/K^7 F'/ J/c",
+			"move": [null, "d5", "prisoner"],
+			"legal": true,
+			"result": "7k^/8/8/3F'4/8/3F'4/8/K^7 / c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-named-with-a-fu-alone-in-hand",
+			"note": "the name is read in the vocabulary of the token's style: prisoner does not name the Fu (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F/2c J/c",
+			"move": [null, "d4", "prisoner"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-named-with-a-prisoner-alone-in-hand",
+			"note": "… and fu does not name the Prisoner (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/c J/c",
+			"move": [null, "d4", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-with-check",
+			"note": "a dropped Prisoner may give check as it lands",
+			"position": "4k^3/8/8/8/8/8/8/K^7 F'/c J/c",
+			"move": [null, "e7", "prisoner"],
+			"legal": true,
+			"result": "4-k^3/4F'3/8/8/8/8/8/K^7 /c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-with-checkmate",
+			"note": "… or checkmate: uchifuzume does not concern it — the Cannon in the mated player's hand parries nothing here",
+			"position": "7k^/8/5N+S1/8/8/8/8/4K^3 F'/c J/c",
+			"move": [null, "h7", "prisoner"],
+			"legal": true,
+			"result": "7-k^/7F'/5N+S1/8/8/8/8/4K^3 /c c/J",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-not-dropped-with-checkmate",
+			"note": "on the same square a Fu may not: uchifuzume (Uchifuzume)",
+			"position": "7k^/8/5N+S1/8/8/8/8/4K^3 F/2c J/c",
+			"move": [null, "h7", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-fu-dropped-with-check",
+			"note": "a Fu dropped with check that is no mate is admitted",
+			"position": "7k^/8/8/8/8/8/8/4K^3 F/2c J/c",
+			"move": [null, "h7", "fu"],
+			"legal": true,
+			"result": "7-k^/7F/8/8/8/8/8/4K^3 /2c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-between-the-royals-closes-the-face",
+			"note": "the face is parried by a dropped piece: the ōgi King is out of check and the xiongqi King loses its +",
+			"position": "4+k^3/8/8/8/8/8/8/4-K^3 F'/c J/c",
+			"move": [null, "e4", "prisoner"],
+			"legal": true,
+			"result": "4k^3/8/8/8/4F'3/8/8/4K^3 /c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-not-dropped-as-the-screen-of-a-cannon-aimed-at-its-king",
+			"note": "a single piece put between an unscreened Cannon and the King creates the screen (LeavesRoyalInCheck)",
+			"position": "k^7/8/8/4c3/8/8/8/4K^3 F'/ J/c",
+			"move": [null, "e3", "prisoner"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-as-a-second-piece-on-a-cannons-line",
+			"note": "a Cannon's check is parried by adding a second piece to the line",
+			"position": "k^7/8/4c3/8/8/8/4F3/4-K^3 F'/ J/c",
+			"move": [null, "e4", "prisoner"],
+			"legal": true,
+			"result": "k^7/8/4c3/8/4F'3/8/4F3/4K^3 / c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-a-horses-leg",
+			"note": "a piece dropped on the Horse's leg blocks its leap: the check is parried",
+			"position": "k^7/8/8/8/8/3h4/8/4-K^3 F'/c J/c",
+			"move": [null, "d2", "prisoner"],
+			"legal": true,
+			"result": "k^7/8/8/8/8/3h4/3F'4/4K^3 /c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-dropped-on-a-bears-eye",
+			"note": "a piece dropped on the Bear's eye blocks its two-square step: the check is parried",
+			"position": "k^7/8/8/8/8/2b5/8/4-K^3 F'/c J/c",
+			"move": [null, "d2", "prisoner"],
+			"legal": true,
+			"result": "k^7/8/8/8/8/2b5/3F'4/4K^3 /c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-prisoner-dropped-on-rank-1",
+			"note": "ōgi second: the last rank is rank 1, and the Prisoner lands there",
+			"position": "K^7/8/8/8/8/8/8/7k^ C/f' j/C",
+			"move": [null, "d1", "prisoner"],
+			"legal": true,
+			"result": "K^7/8/8/8/8/8/8/3f'3k^ C/ C/j",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-dropped-on-an-empty-square",
+			"note": "the xiongqi player drops the Cannon it took back, named cannon, on any empty square",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/c c/J",
+			"move": [null, "d4", "cannon"],
+			"legal": true,
+			"result": "7k^/8/8/8/3c4/8/8/K^7 F'/ J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-dropped-on-the-first-rank",
+			"note": "no rank is kept from it",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/c c/J",
+			"move": [null, "d1", "cannon"],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/8/K^2c4 F'/ J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-dropped-with-check-over-a-screen",
+			"note": "a dropped Cannon gives check when one piece stands between it and the ōgi King",
+			"position": "k^7/8/8/8/8/8/4F3/4K^3 F'/c c/J",
+			"move": [null, "e6", "cannon"],
+			"legal": true,
+			"result": "k^7/8/4c3/8/8/8/4F3/4-K^3 F'/ J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-dropped-with-checkmate",
+			"note": "… and may deliver checkmate as it lands",
+			"position": "1r5k^/8/8/8/8/8/F7/K^7 /2c c/J",
+			"move": [null, "a5", "cannon"],
+			"legal": true,
+			"result": "1r5k^/8/8/c7/8/8/F7/-K^7 /c J/c",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-dropped-to-parry-a-check",
+			"note": "a xiongqi player in check with a Cannon in hand may parry by dropping it on the line",
+			"position": "7-k^/8/8/8/8/8/8/K^5LR /2c c/J",
+			"move": [null, "h4", "cannon"],
+			"legal": true,
+			"result": "7k^/8/8/8/7c/8/8/K^5LR /c J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-not-dropped-off-the-line-of-a-check",
+			"note": "a drop that does not parry leaves the King in check (LeavesRoyalInCheck)",
+			"position": "7-k^/8/8/8/8/8/8/K^5LR /2c c/J",
+			"move": [null, "d4", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-not-dropped-on-an-occupied-square",
+			"note": "a drop never captures (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/c c/J",
+			"move": [null, "a1", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-inert-fu-not-dropped-by-the-xiongqi-player",
+			"note": "the ōgi tokens of the xiongqi hand are inert: they are in the ōgi player's case (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/cF c/J",
+			"move": [null, "d4", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-prisoner-not-dropped-by-the-xiongqi-player",
+			"note": "the Prisoner of the ōgi hand is not the xiongqi player's to drop (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/cF c/J",
+			"move": [null, "d4", "prisoner"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-chariot-never-dropped",
+			"note": "the Cannon is the only piece a xiongqi player drops: no other name is in its hand's vocabulary (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 F'/cR c/J",
+			"move": [null, "d4", "chariot"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-cannon-not-dropped-from-an-empty-hand",
+			"note": "hand availability: no Cannon is held (IllegalDrop)",
+			"position": "7k^/8/8/8/8/8/8/K^7 2F'/F c/J",
+			"move": [null, "d4", "cannon"],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-second-seat-cannon-dropped",
+			"note": "xiongqi first: the Cannon is uppercase",
+			"position": "K^7/8/8/8/8/8/8/7k^ C/f' C/j",
+			"move": [null, "d4", "cannon"],
+			"legal": true,
+			"result": "K^7/8/8/8/3C4/8/8/7k^ /f' j/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-check-parried-by-a-cannon-in-hand-is-no-mate",
+			"note": "the xiongqi King has no move and no capture, but its player holds a Cannon to put on the line: ongoing",
+			"position": "7k^/8/8/8/8/8/R7/K^5L1 /2c J/c",
+			"move": ["a2", "h2", null],
+			"legal": true,
+			"result": "7-k^/8/8/8/8/8/7R/K^5L1 /2c c/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-check-with-no-cannon-in-hand-is-mate",
+			"note": "the same check with the two Cannons in the ōgi camp, as Prisoners: checkmate",
+			"position": "7k^/8/8/8/8/8/R7/K^5L1 2F'/ J/c",
+			"move": ["a2", "h2", null],
+			"legal": true,
+			"result": "7-k^/8/8/8/8/8/7R/K^5L1 2F'/ c/J",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-no-board-move-but-a-prisoner-to-drop-is-no-stalemate",
+			"note": "the ōgi King has no move, but its player holds a Prisoner to drop: ongoing",
+			"position": "1r5k^/8/8/8/8/7r/8/K^7 F'/c c/J",
+			"move": ["h3", "h2", null],
+			"legal": true,
+			"result": "1r5k^/8/8/8/8/8/7r/K^7 F'/c J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-no-board-move-and-an-empty-hand-is-stalemate",
+			"note": "the same position with the ōgi hand empty: stalemate",
+			"position": "1r5k^/8/8/8/8/7r/8/K^7 /2c c/J",
+			"move": ["h3", "h2", null],
+			"legal": true,
+			"result": "1r5k^/8/8/8/8/8/7r/K^7 /2c J/c",
+			"status": "stalemate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-two-lone-kings-and-cannons-in-hand-are-no-dead-position",
+			"note": "the xiongqi King takes the last ōgi piece on the board: two lone Kings, and Cannons to drop — ongoing",
+			"position": "8/4-k^3/4F'3/8/8/8/8/K^7 /c c/J",
+			"move": ["e7", "e6", null],
+			"legal": true,
+			"result": "8/8/4k^3/8/8/8/8/K^7 /2c J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-two-lone-kings-and-prisoners-in-hand-are-no-dead-position",
+			"note": "the ōgi King takes the last xiongqi piece on the board: two lone Kings, and Prisoners to drop — ongoing",
+			"position": "7k^/8/8/8/8/8/1c6/K^7 F'/ J/c",
+			"move": ["a1", "b2", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/1K^6/8 2F'/ c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-ogi-king-may-not-step-onto-an-open-line-of-the-xiongqi-king",
+			"note": "the xiongqi King gives check along every open file and rank: the ōgi King may not step onto one (LeavesRoyalInCheck)",
+			"position": "4k^3/8/8/8/8/8/8/3K^4 F'/c J/c",
+			"move": ["d1", "e1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-king-steps-onto-an-open-line-with-the-ogi-king",
+			"note": "the ōgi King gives no such check back: the xiongqi King steps onto the line, bears +, and the ōgi King is in check",
+			"position": "3k^4/8/8/8/8/8/8/4K^3 F'/c c/J",
+			"move": ["d8", "e8", null],
+			"legal": true,
+			"result": "4+k^3/8/8/8/8/8/8/4-K^3 F'/c J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-xiongqi-piece-leaving-the-line-gives-check-by-discovery",
+			"note": "a xiongqi piece that leaves the line between the two royals opens the face",
+			"position": "4k^3/8/8/4h3/8/8/8/4K^3 F'/c c/J",
+			"move": ["e5", "c6", null],
+			"legal": true,
+			"result": "4+k^3/8/2h5/8/8/8/8/4-K^3 F'/c J/c",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.ogi-xiongqi-soldier-crosses-its-river-against-ogi",
+			"note": "the river marker is the position's: the Soldier that crosses is written +s",
+			"position": "7k^/8/8/3s4/8/8/8/K^7 F'/c c/J",
+			"move": ["d5", "d4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/3+s4/8/8/K^7 F'/c J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-soldier-across-its-river-takes-sideways-an-ogi-piece",
+			"note": "the Soldier across its river takes sideways; the Fu it takes is inert in the xiongqi hand",
+			"position": "7k^/8/8/8/3+sF3/8/8/K^7 F'/c c/J",
+			"move": ["d4", "e4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/4+s3/8/8/K^7 F'/cF J/c",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-initial-position-a-first-move",
+			"note": "ōgi first: the initial position of the pairing, the Gold General promoted from the start (+G)",
+			"position": "rhbek^bhr/1c4c1/s1ssss1s/8/8/FFFFFFFF/1B4R1/LNS+GK^SNL / J/c",
+			"move": ["g3", "g4", null],
+			"legal": true,
+			"result": "rhbek^bhr/1c4c1/s1ssss1s/8/6F1/FFFFFF1F/1B4R1/LNS+GK^SNL / c/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-initial-position-a-cannon-takes-the-rook",
+			"note": "xiongqi first: from the first move a Cannon takes the Rook over the Fu of its file — an inert Rook in the xiongqi hand",
+			"position": "lns+gk^snl/1r4b1/ffffffff/8/8/S1SSSS1S/1C4C1/RHBEK^BHR / C/j",
+			"move": ["b2", "b7", null],
+			"legal": true,
+			"result": "lns+gk^snl/1C4b1/ffffffff/8/8/S1SSSS1S/6C1/RHBEK^BHR r/ j/C",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.ogi-xiongqi-initial-position-the-cannon-is-taken-back",
+			"note": "… and is taken back: a Prisoner in the ōgi hand",
+			"position": "lns+gk^snl/1C4b1/ffffffff/8/8/S1SSSS1S/6C1/RHBEK^BHR r/ j/C",
+			"move": ["c8", "b7", null],
+			"legal": true,
+			"result": "ln1+gk^snl/1s4b1/ffffffff/8/8/S1SSSS1S/6C1/RHBEK^BHR r/f' C/j",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-double-step-leaves-the-marker-behind",
+			"note": "the Pawn that double-steps loses its + on that ply; no enemy Pawn stands beside the skipped square: no window, a bare P",
+			"position": "4k^3/8/8/8/8/8/4+P3/4K^3 / W/w",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/4P3/8/8/4K^3 / w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-single-step-leaves-the-marker-behind",
+			"note": "the + is the eligibility for the double step: a single step from the home rank loses it as well",
+			"position": "4k^3/8/8/8/8/8/4+P3/4K^3 / W/w",
+			"move": ["e2", "e3", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/4P3/8/4K^3 / w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-double-step-beside-a-pawn-opens-the-window",
+			"note": "an enemy Pawn stands beside the square the Pawn lands on and may take it in passing: the Pawn that has just double-stepped bears -",
+			"position": "4k^3/8/8/8/3p4/8/4+P3/4K^3 / W/w",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3p-P3/8/8/4K^3 / w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-double-step-beside-a-pinned-pawn-opens-no-window",
+			"note": "the window is open only where the capture is legal: the Pawn that could take is pinned on its King by the Rook, and the Pawn that has double-stepped stays bare",
+			"position": "3k^4/8/8/8/3p4/8/4+P3/3RK^3 / W/w",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "3k^4/8/8/8/3pP3/8/8/3RK^3 / w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-second-player-double-step-opens-the-window",
+			"note": "the second player's Pawn double-steps from rank 7 beside a Pawn that may take it: -p",
+			"position": "4k^3/4+p3/8/3P4/8/8/8/4K^3 / w/W",
+			"move": ["e7", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/8/3P-p3/8/8/8/4K^3 / W/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-second-player-double-step-without-a-capturer",
+			"note": "the second player's Pawn double-steps with no Pawn beside it: a bare p",
+			"position": "4k^3/4+p3/8/8/8/8/8/4K^3 / w/W",
+			"move": ["e7", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/8/4p3/8/8/8/4K^3 / W/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-en-passant-by-the-first-player",
+			"note": "the first player takes in passing: the Pawn steps onto the skipped square, the taken Pawn leaves d5 and sits inert in the hand, its marker stripped",
+			"position": "4k^3/8/8/3-pP3/8/8/8/4K^3 / W/w",
+			"move": ["e5", "d6", null],
+			"legal": true,
+			"result": "4k^3/8/3P4/8/8/8/8/4K^3 p/ w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-window-closes-after-one-ply",
+			"note": "the window lasts one ply: the capture not made, the Pawn that double-stepped is a bare p again",
+			"position": "4k^3/8/8/3-pP3/8/8/8/4K^3 / W/w",
+			"move": ["e1", "e2", null],
+			"legal": true,
+			"result": "4k^3/8/8/3pP3/8/8/4K^3/8 / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-en-passant-without-a-window-is-illegal",
+			"note": "no window, no capture in passing: the Pawn beside it did not just double-step",
+			"position": "4k^3/8/8/3pP3/8/8/8/4K^3 / W/w",
+			"move": ["e5", "d6", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-double-step-over-a-piece-is-illegal",
+			"note": "the double step crosses the square before the Pawn, which must be empty",
+			"position": "4k^3/8/8/8/8/4n3/4+P3/4K^3 / W/w",
+			"move": ["e2", "e4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-double-step-onto-a-piece-is-illegal",
+			"note": "a Pawn captures diagonally only: the double step ends on an empty square",
+			"position": "4k^3/8/8/8/4n3/8/4+P3/4K^3 / W/w",
+			"move": ["e2", "e4", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-double-step-off-the-home-rank-is-illegal",
+			"note": "one double step, from the home rank: a Pawn that has moved steps one square",
+			"position": "4k^3/8/8/8/8/4P3/8/4K^3 / W/w",
+			"move": ["e3", "e5", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-queenside-castling-e1-c1",
+			"note": "queenside castling — the King to c1, the Rook to d1, its marker gone",
+			"position": "4k^3/8/8/8/8/8/8/+R3K^3 / W/w",
+			"move": ["e1", "c1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/2K^R4 / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-second-player-kingside-castling-e8-g8",
+			"note": "the second player castles kingside — the King to g8, the Rook to f8",
+			"position": "4k^2+r/8/8/8/8/8/8/4K^3 / w/W",
+			"move": ["e8", "g8", null],
+			"legal": true,
+			"result": "5rk^1/8/8/8/8/8/8/4K^3 / W/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-second-player-queenside-castling-e8-c8",
+			"note": "the second player castles queenside — the King to c8, the Rook to d8",
+			"position": "+r3k^3/8/8/8/8/8/8/4K^3 / w/W",
+			"move": ["e8", "c8", null],
+			"legal": true,
+			"result": "2k^r4/8/8/8/8/8/8/4K^3 / W/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-castling-out-of-check-is-illegal",
+			"note": "first refusal: the King in check does not castle — the Rook bears -, its right retained and blocked",
+			"position": "4r3/k^7/8/8/8/8/8/4-K^2-R / W/w",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-castling-through-an-attacked-square-is-illegal",
+			"note": "second refusal: the square the King crosses, f1, is attacked",
+			"position": "5r2/k^7/8/8/8/8/8/4K^2-R / W/w",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-castling-into-an-attacked-square-is-illegal",
+			"note": "third refusal: the square the King lands on, g1, is attacked",
+			"position": "6r1/k^7/8/8/8/8/8/4K^2-R / W/w",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-queenside-castling-with-b1-attacked",
+			"note": "the King's transit is d1 and c1: b1, which the Rook alone crosses, may be attacked",
+			"position": "1r6/7k^/8/8/8/8/8/+R3K^3 / W/w",
+			"move": ["e1", "c1", null],
+			"legal": true,
+			"result": "1r6/7k^/8/8/8/8/8/2K^R4 / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-castling-with-a-piece-between-is-illegal",
+			"note": "every square between the King and the Rook is empty, or there is no castling",
+			"position": "4k^3/8/8/8/8/8/8/4K^N1-R / W/w",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-castling-without-the-right-is-illegal",
+			"note": "a bare R has lost its right for good: the King two files away is no castling",
+			"position": "4k^3/8/8/8/8/8/8/4K^2R / W/w",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-king-move-loses-both-rights",
+			"note": "the King moves: both Rooks are bare from that ply on",
+			"position": "4k^3/8/8/8/8/8/8/+R3K^2+R / W/w",
+			"move": ["e1", "e2", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/4K^3/R6R / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-rook-move-loses-its-right-alone",
+			"note": "the Rook that moves loses its right; the other keeps its own",
+			"position": "4k^3/8/8/8/8/8/8/+R3K^2+R / W/w",
+			"move": ["h1", "h4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/7R/8/8/+R3K^3 / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-a-check-blocks-both-rights",
+			"note": "the right is retained and blocked: the Rook that gives check turns the performable + of the h1 Rook into - (the a1 Rook, whose transit d1 it attacked, bore it already)",
+			"position": "3r4/6k^1/8/8/8/8/8/-R3K^2+R / w/W",
+			"move": ["d8", "e8", null],
+			"legal": true,
+			"result": "4r3/6k^1/8/8/8/8/8/-R3-K^2-R / W/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-parrying-the-check-restores-the-right",
+			"note": "the check parried, the castling is performable again on the same ply: the King's - and the Rook's - are recomposed together, the King's first",
+			"position": "4r3/k^7/8/8/8/8/3N4/4-K^2-R / W/w",
+			"move": ["d2", "e4", null],
+			"legal": true,
+			"result": "4r3/k^7/8/8/4N3/8/8/4K^2+R / w/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-capturing-the-rook-takes-its-right-with-it",
+			"note": "the Rook taken on its square enters the hand bare; the other Rook keeps its right",
+			"position": "4k^3/8/8/8/8/8/6b1/+R3K^2-R / w/W",
+			"move": ["g2", "h1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/+R3K^2b /R W/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-promotion-to-a-knight",
+			"note": "the mover chooses among four targets: a Knight",
+			"position": "6k^1/P6+p/8/8/8/8/8/4K^3 / W/w",
+			"move": ["a7", "a8", "knight"],
+			"legal": true,
+			"result": "N5k^1/7+p/8/8/8/8/8/4K^3 / w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-capture-promotion-gives-check",
+			"note": "a capture onto the last rank promotes too: the Queen takes b8 and checks along the rank",
+			"position": "1r4k^1/P7/8/8/8/8/8/4K^3 / W/w",
+			"move": ["a7", "b8", "queen"],
+			"legal": true,
+			"result": "1Q4-k^1/8/8/8/8/8/8/4K^3 r/ w/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-second-player-promotes-on-rank-1",
+			"note": "the second player promotes on rank 1; the Rook it chose checks along the rank",
+			"position": "4k^3/8/8/8/8/8/p7/4K^3 / w/W",
+			"move": ["a2", "a1", "rook"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/8/r3-K^3 / W/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-promotion-to-a-pawn-is-illegal",
+			"note": "a Pawn is no promotion target",
+			"position": "6k^1/P7/8/8/8/8/8/4K^3 / W/w",
+			"move": ["a7", "a8", "pawn"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-actor-off-the-last-rank-is-illegal",
+			"note": "an actor is a promotion: a Pawn that does not reach the last rank names none",
+			"position": "6k^1/8/P7/8/8/8/8/4K^3 / W/w",
+			"move": ["a6", "a7", "queen"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-pinned-piece-may-not-leave-the-line",
+			"note": "the Knight pinned on its King by the Rook may not move",
+			"position": "4r2k^/8/8/8/8/8/4N3/4K^3 / W/w",
+			"move": ["e2", "c3", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-king-may-not-step-into-an-attack",
+			"note": "the King does not step onto an attacked square",
+			"position": "3r3k^/8/8/8/8/8/8/4K^3 / W/w",
+			"move": ["e1", "d1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-a-check-must-be-parried",
+			"note": "in check, a ply that does not parry it is rejected",
+			"position": "4r2k^/8/8/8/8/8/8/R3-K^3 / W/w",
+			"move": ["a1", "a2", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-stalemate",
+			"note": "the side to move is not in check and has no legal ply: stalemate, a draw",
+			"position": "k^7/8/8/8/8/8/8/2Q1K^3 / W/w",
+			"move": ["c1", "c7", null],
+			"legal": true,
+			"result": "k^7/2Q5/8/8/8/8/8/4K^3 / w/W",
+			"status": "stalemate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-checkmate-by-the-second-player",
+			"note": "the second player mates on the back rank",
+			"position": "r3k^3/8/8/8/8/8/5+P+P+P/6K^1 / w/W",
+			"move": ["a8", "a1", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/5+P+P+P/r5-K^1 / W/w",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-initial-position-chess-first",
+			"note": "chess first against ōgi: the initial position of the pairing, the ōgi Gold General promoted from the start (+g); a Pawn double-steps, and no Fu ever takes in passing",
+			"position": "lns+gk^snl/1r4b1/ffffffff/8/8/8/+P+P+P+P+P+P+P+P/-RNBQK^BN-R / W/j",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "lns+gk^snl/1r4b1/ffffffff/8/4P3/8/+P+P+P+P1+P+P+P/-RNBQK^BN-R / j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-initial-position-ogi-first",
+			"note": "ōgi first against chess: the initial position of the pairing; a Fu steps one square",
+			"position": "-rnbqk^bn-r/+p+p+p+p+p+p+p+p/8/8/8/FFFFFFFF/1B4R1/LNS+GK^SNL / J/w",
+			"move": ["e3", "e4", null],
+			"legal": true,
+			"result": "-rnbqk^bn-r/+p+p+p+p+p+p+p+p/8/8/4F3/FFFF1FFF/1B4R1/LNS+GK^SNL / w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-double-step-beside-a-fu-opens-no-window",
+			"note": "a Fu takes straight ahead and never in passing: the Pawn that double-steps beside one stays bare",
+			"position": "4k^3/8/8/8/3f4/8/4+P3/4K^3 / W/j",
+			"move": ["e2", "e4", null],
+			"legal": true,
+			"result": "4k^3/8/8/8/3fP3/8/8/4K^3 / j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-chess-captures-a-fu",
+			"note": "chess takes an unpromoted ōgi piece: kept as it is, in the ōgi player's case — inert",
+			"position": "7k^/8/8/8/f7/8/8/R3K^3 / W/j",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 f/ j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-chess-captures-a-tokin",
+			"note": "a promoted piece never survives its capture, whoever takes it: the Tokin enters the chess hand a Fu, inert",
+			"position": "7k^/8/8/8/+f7/8/8/R3K^3 / W/j",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 f/ j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-chess-captures-a-dragon",
+			"note": "the Dragon enters the chess hand a Rook, in the ōgi player's case, inert",
+			"position": "7k^/8/8/8/+r7/8/8/R3K^3 / W/j",
+			"move": ["a1", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/R7/8/8/4K^3 r/ j/W",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-chess-captures-a-horse",
+			"note": "chess second: the Horse (+B) enters its hand a Bishop, uppercase — the ōgi player's case",
+			"position": "r6k^/8/8/8/+B7/8/8/4K^3 / w/J",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 /B J/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-ogi-captures-a-pawn-on-its-home-rank",
+			"note": "ōgi takes a Pawn that still bore its double-step marker: a Fu in the ōgi hand, droppable",
+			"position": "4k^3/+p7/8/8/8/8/8/R3K^3 / J/w",
+			"move": ["a1", "a7", null],
+			"legal": true,
+			"result": "4k^3/R7/8/8/8/8/8/4K^3 F/ w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-ogi-captures-a-rook-with-its-castling-right",
+			"note": "ōgi takes the Rook that held a castling right: a Fu like any other; the Rook that took it, unpromoted by choice in the zone, checks along the rank",
+			"position": "+r3k^3/8/8/8/8/8/8/R3K^3 / J/w",
+			"move": ["a1", "a8", null],
+			"legal": true,
+			"result": "R3-k^3/8/8/8/8/8/8/4K^3 F/ w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-ogi-captures-a-queen",
+			"note": "ōgi second: the Queen is a lowercase Fu in its hand",
+			"position": "r6k^/8/8/8/Q7/8/8/4K^3 / j/W",
+			"move": ["a8", "a4", null],
+			"legal": true,
+			"result": "7k^/8/8/8/r7/8/8/4K^3 /f W/j",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-fu-dropped-with-check",
+			"note": "the Fu dropped before the chess King gives check; the King may take it: no mate, the drop is admitted",
+			"position": "4k^3/8/8/8/8/8/8/4K^3 F/ J/w",
+			"move": [null, "e7", "fu"],
+			"legal": true,
+			"result": "4-k^3/4F3/8/8/8/8/8/4K^3 / w/J",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-uchifuzume-against-a-chess-king",
+			"note": "uchifuzume is the dropper's rule, whoever is mated: the Fu dropped on h7 would mate the chess King (g8 and g7 held by the Knight and the Free Gold) — rejected",
+			"position": "7k^/8/5N+G1/8/8/8/8/4K^3 F/ J/w",
+			"move": [null, "h7", "fu"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-ogi-a-dropped-fu-blocks-the-castling-right",
+			"note": "the ōgi player drops a Fu that attacks f1: the chess King's kingside right, performable, is retained and blocked (+R to -R)",
+			"position": "4k^3/8/8/8/8/8/8/4K^2+R /f j/W",
+			"move": [null, "f2", "fu"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/8/5f2/4K^2-R / W/j",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-castling-through-a-square-a-fu-attacks-is-illegal",
+			"note": "… and the castling through f1 is rejected",
+			"position": "4k^3/8/8/8/8/8/5f2/4K^2-R / W/j",
+			"move": ["e1", "g1", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-ogi-fu-promotes-entering-its-zone",
+			"note": "ōgi first: the zone is ranks 6 to 8; the Fu that enters it may promote",
+			"position": "4k^3/8/8/3F4/8/8/8/4K^3 / J/w",
+			"move": ["d5", "d6", "tokin"],
+			"legal": true,
+			"result": "4k^3/8/3+F4/8/8/8/8/4K^3 / w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-fu-promotes-entering-its-zone",
+			"note": "ōgi second: the zone is ranks 3 to 1",
+			"position": "4k^3/8/8/8/3f4/8/8/4K^3 / j/W",
+			"move": ["d4", "d3", "tokin"],
+			"legal": true,
+			"result": "4k^3/8/8/8/8/3+f4/8/4K^3 / W/j",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-a-chess-pawn-names-no-ogi-promotion",
+			"note": "the zone concerns the ōgi pieces alone: a Pawn that enters it promotes to nothing",
+			"position": "4k^3/8/8/3P4/8/8/8/4K^3 / W/j",
+			"move": ["d5", "d6", "tokin"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-pawn-double-step",
+			"note": "chess second against ōgi: the Pawn that double-steps from rank 7 loses its +; no ōgi piece takes in passing",
+			"position": "4k^3/4+p3/8/8/8/8/8/4K^3 / w/J",
+			"move": ["e7", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/8/4p3/8/8/8/4K^3 / J/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-castling-right-restored",
+			"note": "chess second: the Bishop that leaves f8 frees the King's transit, and the right the Rook retained (-r) is performable again (+r)",
+			"position": "4k^b1-r/8/8/8/8/8/8/4K^3 / w/J",
+			"move": ["f8", "e7", null],
+			"legal": true,
+			"result": "4k^2+r/4b3/8/8/8/8/8/4K^3 / J/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-second-seat-chess-castles",
+			"note": "chess second castles kingside against ōgi",
+			"position": "4k^2+r/8/8/8/8/8/8/4K^3 / w/J",
+			"move": ["e8", "g8", null],
+			"legal": true,
+			"result": "5rk^1/8/8/8/8/8/8/4K^3 / J/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-chess-mates-the-ogi-king",
+			"note": "the Queen mates along the last rank; the ōgi hand is empty: nothing to drop on the line",
+			"position": "7k^/8/6K^1/8/8/8/Q7/8 / W/j",
+			"move": ["a2", "a8", null],
+			"legal": true,
+			"result": "Q6-k^/8/6K^1/8/8/8/8/8 / j/W",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-a-piece-in-hand-is-a-parry",
+			"note": "the same check with a Fu in the ōgi hand is no mate: a drop on the line parries it",
+			"position": "7k^/8/6K^1/8/8/8/Q7/8 /f W/j",
+			"move": ["a2", "a8", null],
+			"legal": true,
+			"result": "Q6-k^/8/6K^1/8/8/8/8/8 /f j/W",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-the-drop-that-parries",
+			"note": "… the Fu dropped between the Queen and the King",
+			"position": "Q6-k^/8/6K^1/8/8/8/8/8 /f j/W",
+			"move": [null, "g8", "fu"],
+			"legal": true,
+			"result": "Q5fk^/8/6K^1/8/8/8/8/8 / W/j",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-ogi-mates-the-chess-king",
+			"note": "the ōgi Rook mates the chess King behind its Pawns",
+			"position": "6k^1/5+p+p+p/8/8/8/8/8/R3K^3 / J/w",
+			"move": ["a1", "a8", null],
+			"legal": true,
+			"result": "R5-k^1/5+p+p+p/8/8/8/8/8/4K^3 / w/J",
+			"status": "checkmate",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-ogi-chess-takes-the-last-ogi-piece",
+			"note": "dead position of the pairing: only the two Kings remain and no hand holds a token its holder may drop — the Fu the chess King took is inert",
+			"position": "7k^/8/8/8/8/8/3f4/4K^3 / W/j",
+			"move": ["e1", "d2", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/3K^4/8 f/ j/W",
+			"status": "insufficient",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-ogi-ogi-takes-the-last-chess-piece",
+			"note": "the ōgi King takes the Pawn that checks it, the last chess piece: a Fu in its hand, which it may drop — the game goes on",
+			"position": "7k^/8/8/8/8/8/3p4/4-K^3 / J/w",
+			"move": ["e1", "d2", null],
+			"legal": true,
+			"result": "7k^/8/8/8/8/8/3K^4/8 F/ w/J",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-second-seat-pawn-double-step",
+			"note": "chess second against xiongqi: the Pawn that double-steps with no Soldier beside the skipped square stays bare",
+			"position": "4k^3/4+p3/8/8/8/8/8/3K^4 / w/C",
+			"move": ["e7", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/8/4p3/8/8/8/3K^4 / C/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-second-seat-double-step-opens-the-window",
+			"note": "a Soldier past its river stands beside the skipped square: the Pawn bears -p",
+			"position": "4k^3/4+p3/3+S4/8/8/8/8/3K^4 / w/C",
+			"move": ["e7", "e5", null],
+			"legal": true,
+			"result": "4k^3/8/3+S4/4-p3/8/8/8/3K^4 / C/w",
+			"status": "ongoing",
+			"irreversible": true
+		},
+		{
+			"id": "legality.chess-xiongqi-second-seat-window-closes",
+			"note": "… and the capture not made, the window closes",
+			"position": "4k^3/8/3+S4/4-p3/8/8/8/3K^4 / C/w",
+			"move": ["d1", "c1", null],
+			"legal": true,
+			"result": "4k^3/8/3+S4/4p3/8/8/8/2K^5 / w/C",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-xiongqi-second-seat-chess-castles",
+			"note": "chess second castles kingside: no square of the transit is on a line of the xiongqi King",
+			"position": "4k^2+r/8/8/8/8/8/8/3K^4 / w/C",
+			"move": ["e8", "g8", null],
+			"legal": true,
+			"result": "5rk^1/8/8/8/8/8/8/3K^4 / C/w",
+			"status": "ongoing",
+			"irreversible": false
+		},
+		{
+			"id": "legality.chess-xiongqi-second-seat-castling-through-the-face-is-illegal",
+			"note": "the xiongqi King holds the f-file: f8 is threatened though no piece attacks it, and the chess King does not cross it",
+			"position": "4k^2-r/8/8/8/8/8/8/5K^2 / w/C",
+			"move": ["e8", "g8", null],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-xiongqi-king-steps-into-the-face-and-blocks-the-right",
+			"note": "the xiongqi King steps onto the chess King's file: the check of the face, and the castling right retained and blocked (+r to -r)",
+			"position": "4k^2+r/8/8/8/8/8/8/3K^4 / C/w",
+			"move": ["d1", "e1", null],
+			"legal": true,
+			"result": "4-k^2-r/8/8/8/8/8/8/4+K^3 / w/C",
+			"status": "ongoing",
+			"irreversible": false
 		}
 	]
 }

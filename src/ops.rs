@@ -27,8 +27,9 @@ use serde_json::{json, Map, Value};
 pub const ABI: &str = "sashite.sanki.kernel-abi/1";
 /// The game identifier a Rule System event naming this module carries.
 pub const GAME: &str = "sanki";
-/// The kernel specification the module was built to (documentary).
-pub const KERNEL: &str = "sashite.sanki.kernel/1";
+/// The kernel specification the module was built to (documentary): the one
+/// the engine says it implements — `sashite.sanki.kernel/2`.
+pub const KERNEL: &str = rules::KERNEL_ID;
 /// The largest `step` a Ply can enter a chain with: half the half-move cap,
 /// under the suite's alternation of seats.
 pub const MAX_STEP: u32 = HALF_MOVE_CAP / 2;

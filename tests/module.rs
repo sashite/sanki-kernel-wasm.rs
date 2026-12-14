@@ -54,6 +54,7 @@ fn shape_and_abi() {
     let describe = runtime.ask(&json!({ "op": "describe" }));
     assert_eq!(describe["abi"], "sashite.sanki.kernel-abi/1");
     assert_eq!(describe["game"], "sanki");
+    assert_eq!(describe["kernel"], "sashite.sanki.kernel/2");
     assert_eq!(describe["max_step"], MAX_STEP_HINT);
     assert_eq!(describe["variants"]["chess"]["style"], "W");
     assert_eq!(describe["positions"].as_object().unwrap().len(), 9);
@@ -103,7 +104,11 @@ fn no_answer_depends_on_a_previous_request() {
 fn corpus_legality() {
     let mut runtime = Runtime::new(&module_bytes());
     let mut record = Record::default();
-    for vector in corpus("legality.json")["vectors"].as_array().unwrap() {
+    let legality = corpus("legality.json");
+    // Version 4: the vectors of `sashite.sanki.kernel/2`, each admitted ply
+    // with its irreversible bit.
+    assert_eq!(legality["version"], 4);
+    for vector in legality["vectors"].as_array().unwrap() {
         let id = vector["id"].as_str().unwrap();
         let request = json!({
             "op": "apply",
@@ -116,6 +121,10 @@ fn corpus_legality() {
         if vector["legal"].as_bool().unwrap() {
             assert_eq!(response["position"], vector["result"], "{id}: position");
             assert_eq!(response["status"], vector["status"], "{id}: status");
+            assert_eq!(
+                response["irreversible"], vector["irreversible"],
+                "{id}: irreversible"
+            );
             // `classify` on the result agrees with `apply`'s status.
             let classified =
                 runtime.ask(&json!({ "op": "classify", "position": vector["result"] }));
@@ -289,7 +298,11 @@ fn run_scenario(runtime: &mut Runtime, record: &mut Record, vector: &Value, atte
 fn corpus_scenarios() {
     let mut runtime = Runtime::new(&module_bytes());
     let mut record = Record::default();
-    for vector in corpus("scenarios.json")["vectors"].as_array().unwrap() {
+    let scenarios = corpus("scenarios.json");
+    // Version 11: the vectors that play ōgi or xiongqi do so on the armies
+    // of `sashite.sanki.kernel/2`.
+    assert_eq!(scenarios["version"], 11);
+    for vector in scenarios["vectors"].as_array().unwrap() {
         run_scenario(&mut runtime, &mut record, vector, false);
         run_scenario(&mut runtime, &mut record, vector, true);
     }

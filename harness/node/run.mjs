@@ -153,6 +153,7 @@ for (const vector of corpus("legality.json").vectors) {
   if (vector.legal) {
     check(parsed.position === vector.result, `${vector.id}: position`);
     check(parsed.status === vector.status, `${vector.id}: status`);
+    check(parsed.irreversible === vector.irreversible, `${vector.id}: irreversible`);
   } else {
     check(parsed.error?.code === "illegal", `${vector.id}: expected illegal`);
   }

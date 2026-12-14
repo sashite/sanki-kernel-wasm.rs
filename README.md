@@ -102,8 +102,10 @@ that toolchain too (`rustup target add wasm32-unknown-unknown --toolchain
 
 The corpus under `tests/conformance/` is a vendored copy of
 [Sanki conformance vectors](https://github.com/sashite/web-specs.md/blob/main/nostr/conformance/README.md)
-(`scenarios.json` v10); its mapping onto ABI requests is the one that README's
-§Through the module states.
+(`legality.json` v4, `scenarios.json` v11: the corpus of
+`sashite.sanki.kernel/2`); its mapping onto ABI requests is the one that
+README's §Through the module states — since `legality.json` v4, the
+`irreversible` member of `apply`'s response is checked against each vector's.
 
 ## Using the module
 
@@ -117,9 +119,16 @@ with the answers, is *Kernel ABI — Sanki* §The consumer's side.
 
 ## Status
 
-`0.1.0` — the first module. Its digest is not yet named by a Rule System
-event: the first publication (the blob on `blobs.sanki.app` and on a Blossom
-server, the signed kind-`3417` event) is the next step of ADR-0034's plan.
+`0.2.0`, unreleased — the module of **`sashite.sanki.kernel/2`**
+(`describe.kernel`), a new rule system: a module's identity is its digest,
+and this one is built on `sashite-sanki-engine` 0.13 and
+`sashite-sanki-session` 0.16. Those two are unreleased too, and the crate
+names them by version **and** by path (`../sashite-sanki-engine.rs`,
+`../sashite-sanki-session.rs`): the tests and the two-runtime conformance run
+build the module from the three working trees. The **pinned build**
+(`build/`) copies this crate alone into its container, so it runs — and
+yields the digest a Rule System event can name — once the two crates are
+released and the paths removed. `0.1.0` is the module of `kernel/1`.
 
 ## License
 
