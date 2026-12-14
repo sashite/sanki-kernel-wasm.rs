@@ -9,6 +9,43 @@ its digest, named by a Rule System event; any change to the module's bytes —
 this crate's, the engine's, the session kernel's, a dependency's, the
 toolchain's — is a new module, hence a new rule system, whatever the version.
 
+## [Unreleased]
+
+Nothing of the crate changes: `build/` and `.github/` are not in the package,
+and the five inputs of the build (`Cargo.toml`, `Cargo.lock`,
+`rust-toolchain.toml`, `.cargo/`, `src/`) are those of 0.2.0.
+
+### Build
+
+- **The pinned build pins its platform, `linux/amd64`** (`build/Dockerfile`).
+  The image was pinned by the digest of a multi-arch manifest, and the
+  machine that compiles enters the bytes. The sources of 0.2.0 give
+  `eacf9d7c…94738` on x86_64 — in the container on a CI runner, and outside
+  it with the container's layout — and `afc27288…c3a6` in the container on
+  an Apple-silicon Mac: two files of 876 336 bytes, the same sections but
+  for the order of the functions and of the data, each passing the corpus
+  in the two runtimes, the differential and the extreme session. A module
+  has one digest: the recipe now says which. On a machine that is not
+  x86_64 the build runs under emulation; on an Apple-silicon Mac the Rust
+  compiler did not survive QEMU's (Docker Desktop 4.102).
+- **The digest is recorded and held**: `build/sanki.wasm.sha256` carries the
+  digest of the module the sources give —
+  `eacf9d7cd6f813fd7cd2394708b423d5de71cc5f0ef43a0e9adf3f22ab394738`
+  for 0.2.0 — and CI runs the pinned build on every commit and checks it
+  (`pinned-build`). A change of the module's bytes, whatever its cause, fails
+  that job until the recorded digest is changed with it: a new module is a
+  decision, never a side effect.
+
+### Noted
+
+- The module the Rule System event of September 2026 names for `kernel/1`
+  (`af46f5a0…33d5b2`, sources `924b532`) is not the output of this recipe: it
+  carries the paths of a cargo registry under `/root/.cargo`, which the
+  pinned container, whose registry is under `/usr/local/cargo`, remaps to
+  `/registry`. Its digest reproduces from `924b532` on x86_64 with the
+  registry there, byte for byte; the bytes the event names are the rule
+  either way (ADR-0034 §9).
+
 ## [0.2.0] — 2026-12-14
 
 The module of **`sashite.sanki.kernel/2`** — a new rule system, on

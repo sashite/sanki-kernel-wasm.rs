@@ -49,18 +49,27 @@ cargo build --release --target wasm32-unknown-unknown
 ```
 
 The **pinned build** — the one a Rule System event names — runs in a container
-whose image is pinned by digest, with the toolchain of `rust-toolchain.toml`,
-the dependency graph of `Cargo.lock` and the flags of `.cargo/config.toml`,
-with source paths remapped so that the bytes do not depend on where the build
-ran:
+whose image is pinned by digest and by platform (`linux/amd64`), with the
+toolchain of `rust-toolchain.toml`, the dependency graph of `Cargo.lock` and
+the flags of `.cargo/config.toml`, with source paths remapped so that the
+bytes do not depend on where the build ran:
 
 ```sh
 build/build.sh
 # → dist/sanki.wasm, dist/digest.txt (the value of the event's `x` tag)
+(cd dist && sha256sum --check ../build/sanki.wasm.sha256)
 ```
 
-Anyone can rebuild from the same commit and compare the digest — or, simpler,
-run the verification below against the published bytes.
+`build/sanki.wasm.sha256` records the digest of the module these sources
+give, and CI runs the pinned build on every commit and checks it: the bytes
+do not change unnoticed. Anyone can rebuild from the same commit and compare
+— or, simpler, run the verification below against the published bytes.
+
+The platform is pinned because the machine that compiles enters the bytes:
+on `linux/arm64` the same sources give the same program in another order,
+under another digest. On a machine that is not x86_64 the pinned build
+therefore runs under emulation, which the Rust compiler has to survive — on
+an Apple-silicon Mac it does not under QEMU.
 
 ## Verifying a build
 
@@ -121,11 +130,12 @@ with the answers, is *Kernel ABI — Sanki* §The consumer's side.
 
 `0.2.0` — the module of **`sashite.sanki.kernel/2`** (`describe.kernel`), a
 new rule system: a module's identity is its digest, and this one is built on
-`sashite-sanki-engine` 0.13 and `sashite-sanki-session` 0.16. Its digest —
-the one the pinned build (`build/`) gives from this release's commit — is not
-yet named by a Rule System event: its publication (the blob, the signed
-kind-`3417` event) is that of *Rule System — Sanki* §Publication. `0.1.0` is
-the module of `kernel/1`.
+`sashite-sanki-engine` 0.13 and `sashite-sanki-session` 0.16. Its digest is
+`eacf9d7cd6f813fd7cd2394708b423d5de71cc5f0ef43a0e9adf3f22ab394738`
+(876 336 bytes): what the pinned build (`build/`) gives from this release's
+sources. It is not yet named by a Rule System event: its publication (the
+blob, the signed kind-`3417` event) is that of *Rule System — Sanki*
+§Publication. `0.1.0` is the module of `kernel/1`.
 
 ## License
 

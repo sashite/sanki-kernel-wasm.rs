@@ -105,12 +105,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The build of build/Dockerfile, as anyone can run it: the image by
-      # digest, the toolchain, the lock file and the flags of the repository.
-      # The runner is x86_64: the digest printed is that of the module as
-      # built on that architecture.
+      # digest and by platform, the toolchain, the lock file and the flags of
+      # the repository. The digest must be the recorded one: a change of the
+      # module's bytes is a new module, and is never a side effect.
       - run: uname -m
       - run: build/build.sh
       - run: |
-          sha256sum dist/sanki.wasm
           stat -c '%s bytes' dist/sanki.wasm
           echo "pinned build on $(uname -m): \`$(cat dist/digest.txt)\`" >> "$GITHUB_STEP_SUMMARY"
+          cd dist && sha256sum --check ../build/sanki.wasm.sha256
