@@ -98,3 +98,19 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check
+
+  pinned-build:
+    name: pinned build (the module's digest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The build of build/Dockerfile, as anyone can run it: the image by
+      # digest, the toolchain, the lock file and the flags of the repository.
+      # The runner is x86_64: the digest printed is that of the module as
+      # built on that architecture.
+      - run: uname -m
+      - run: build/build.sh
+      - run: |
+          sha256sum dist/sanki.wasm
+          stat -c '%s bytes' dist/sanki.wasm
+          echo "pinned build on $(uname -m): \`$(cat dist/digest.txt)\`" >> "$GITHUB_STEP_SUMMARY"
