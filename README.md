@@ -128,14 +128,16 @@ with the answers, is *Kernel ABI — Sanki* §The consumer's side.
 
 ## Status
 
-`0.2.0` — the module of **`sashite.sanki.kernel/2`** (`describe.kernel`), a
+`0.2.1` — the module of **`sashite.sanki.kernel/2`** (`describe.kernel`), a
 new rule system: a module's identity is its digest, and this one is built on
-`sashite-sanki-engine` 0.13 and `sashite-sanki-session` 0.16. Its digest is
-`eacf9d7cd6f813fd7cd2394708b423d5de71cc5f0ef43a0e9adf3f22ab394738`
-(876 336 bytes): what the pinned build (`build/`) gives from this release's
+`sashite-sanki-engine` 0.13.1 and `sashite-sanki-session` 0.16. Its digest is
+`2c95d1d94a3f1d780cae41e90e7f22e984b42d53298599e66ef38e41ec533db7`
+(876 360 bytes): what the pinned build (`build/`) gives from this release's
 sources. It is not yet named by a Rule System event: its publication (the
 blob, the signed kind-`3417` event) is that of *Rule System — Sanki*
-§Publication. `0.1.0` is the module of `kernel/1`.
+§Publication. `0.2.0` (`eacf9d7c…94738`) is the same module on the engine
+0.13.0, whose `apply` admitted a castling that names a piece; no event names
+it. `0.1.0` is the module of `kernel/1`.
 
 ## License
 

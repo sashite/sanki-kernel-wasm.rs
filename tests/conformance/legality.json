@@ -2887,6 +2887,20 @@
 			"legal": false
 		},
 		{
+			"id": "legality.chess-castling-names-no-piece",
+			"note": "a castling promotes no piece: available, and written with an actor, it is no ply — the actor is null on every board move that does not promote (§I.4, condition 2)",
+			"position": "4k^3/8/8/8/8/8/8/4K^2+R / W/w",
+			"move": ["e1", "g1", "queen"],
+			"legal": false
+		},
+		{
+			"id": "legality.chess-castling-does-not-name-its-rook",
+			"note": "nor does it name the Rook that moves with the King: the second seat, queenside",
+			"position": "+r3k^3/8/8/8/8/8/8/4K^3 / w/W",
+			"move": ["e8", "c8", "rook"],
+			"legal": false
+		},
+		{
 			"id": "legality.chess-king-move-loses-both-rights",
 			"note": "the King moves: both Rooks are bare from that ply on",
 			"position": "4k^3/8/8/8/8/8/8/+R3K^2+R / W/w",

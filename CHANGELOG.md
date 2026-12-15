@@ -9,11 +9,32 @@ its digest, named by a Rule System event; any change to the module's bytes —
 this crate's, the engine's, the session kernel's, a dependency's, the
 toolchain's — is a new module, hence a new rule system, whatever the version.
 
-## [Unreleased]
+## [0.2.1] — 2026-12-15
 
-Nothing of the crate changes: `build/` and `.github/` are not in the package,
-and the five inputs of the build (`Cargo.toml`, `Cargo.lock`,
-`rust-toolchain.toml`, `.cargo/`, `src/`) are those of 0.2.0.
+The module of **`sashite.sanki.kernel/2`** on `sashite-sanki-engine` 0.13.1.
+One answer of the module changes, so its bytes do, and its digest: this
+release's module is another module than 0.2.0's, and the one a Rule System
+event of `kernel/2` is to name. `src/` is unchanged.
+
+### Fixed
+
+- **`apply` refuses a castling that names a piece** — through the engine,
+  0.13.1 (*Kernel — Sanki* §I.4, condition 2: `actor` is `null` on every
+  board move that does not promote). The module of 0.2.0 answered
+  `["e1","g1","queen"]` with the position of the castling `["e1","g1",null]`:
+  a ply `apply` admitted and `legal_moves` did not list. It now answers
+  `illegal`. No other answer of the corpus changes: the 554 responses the
+  module of 0.2.0 gave are given again, byte for byte.
+
+### Changed
+
+- **Dependencies**: `sashite-sanki-engine` `^0.13.1` (was `^0.13`), so that
+  the library, too, is never built on the engine that has the defect; in
+  `Cargo.lock`, the dependency graph of the pinned build, that crate alone
+  moves (0.13.0 → 0.13.1).
+- **The vendored corpus**: `legality.json`, still version 4, carries 374
+  vectors (was 372), byte-identical to *Sanki conformance vectors* — the two
+  added are that castling, one for each seat. The module of 0.2.0 fails both.
 
 ### Build
 
@@ -30,6 +51,8 @@ and the five inputs of the build (`Cargo.toml`, `Cargo.lock`,
   compiler did not survive QEMU's (Docker Desktop 4.102).
 - **The digest is recorded and held**: `build/sanki.wasm.sha256` carries the
   digest of the module the sources give —
+  `2c95d1d94a3f1d780cae41e90e7f22e984b42d53298599e66ef38e41ec533db7`
+  (876 360 bytes) for this release,
   `eacf9d7cd6f813fd7cd2394708b423d5de71cc5f0ef43a0e9adf3f22ab394738`
   for 0.2.0 — and CI runs the pinned build on every commit and checks it
   (`pinned-build`). A change of the module's bytes, whatever its cause, fails
@@ -44,7 +67,23 @@ and the five inputs of the build (`Cargo.toml`, `Cargo.lock`,
   pinned container, whose registry is under `/usr/local/cargo`, remaps to
   `/registry`. Its digest reproduces from `924b532` on x86_64 with the
   registry there, byte for byte; the bytes the event names are the rule
-  either way (ADR-0034 §9).
+  either way (ADR-0034 §9). That module has the castling defect too — its
+  engine is 0.10.2 — and stays what it is: the rule system of `kernel/1`.
+
+### Verification
+
+On the module of the pinned build, `2c95d1d9…33db7`:
+
+- the corpus through the module under `wasmi` and under V8, byte-identical:
+  556 responses (legality 374, scenarios 138, selection 17, clock 17,
+  time 5, the rule system 4, the extreme session), 0 expectation failures,
+  0 differing — and the 554 of them the module of 0.2.0 answers, with the
+  same bytes;
+- the module of 0.2.0 (`eacf9d7c…94738`) on this corpus, under V8: two
+  expectation failures, the two vectors added, and no other;
+- the random-session differential against the native crates: 27 games,
+  2 153 positions;
+- the extreme session (attested) answered within the memory.
 
 ## [0.2.0] — 2026-12-14
 
